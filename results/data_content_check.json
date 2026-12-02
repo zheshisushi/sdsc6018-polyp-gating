@@ -1,0 +1,9 @@
+{
+  "checked": 2248,
+  "expected": 2248,
+  "issues": [],
+  "pool_test_exact_rgb_overlap": 0,
+  "note": "Decoded RGB and binary masks, not file compression bytes; does not establish patient independence. Historical near-similarity screening is in evidence/split_similarity_audit.json.",
+  "cvc300_colondb_unique_overlapping_rgb": 58,
+  "cvc300_colondb_overlapping_records": 60
+}

@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "completed_epochs": 60,
+  "best_epoch": 59,
+  "best_val_dice": 0.8859025012316422,
+  "best_val_metrics": {
+    "dice": 0.8859025012316422,
+    "iou": 0.8193445814580801,
+    "mae": 0.03446033471103372
+  },
+  "interpretation": "Image-level PILOT validation, not independent-patient or final test performance.",
+  "best_checkpoint_reload_max_metric_difference": 0.0
+}

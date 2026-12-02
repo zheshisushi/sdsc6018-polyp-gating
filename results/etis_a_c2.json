@@ -1,0 +1,81 @@
+{
+  "A": {
+    "runs": [
+      {
+        "seed": 6018,
+        "dice": 47.941205590119026,
+        "recall": 51.16972755735898,
+        "empty_count": 34,
+        "empty": 17.346938775510203
+      },
+      {
+        "seed": 6019,
+        "dice": 44.2318990332188,
+        "recall": 50.54396507527781,
+        "empty_count": 56,
+        "empty": 28.571428571428573
+      },
+      {
+        "seed": 6020,
+        "dice": 46.49624450243836,
+        "recall": 47.61805984399801,
+        "empty_count": 58,
+        "empty": 29.591836734693878
+      }
+    ],
+    "aggregate": {
+      "dice": {
+        "mean": 46.223116375258726,
+        "sd": 1.8696759113970092
+      },
+      "recall": {
+        "mean": 49.77725082554493,
+        "sd": 1.8959097927091022
+      },
+      "empty": {
+        "mean": 25.170068027210885,
+        "sd": 6.7942123657953
+      }
+    }
+  },
+  "C2": {
+    "runs": [
+      {
+        "seed": 6018,
+        "dice": 45.621611538352596,
+        "recall": 48.5647793006659,
+        "empty_count": 57,
+        "empty": 29.081632653061224
+      },
+      {
+        "seed": 6019,
+        "dice": 45.6899950756657,
+        "recall": 53.813398577895335,
+        "empty_count": 46,
+        "empty": 23.46938775510204
+      },
+      {
+        "seed": 6020,
+        "dice": 53.724516831347,
+        "recall": 54.94338075513825,
+        "empty_count": 32,
+        "empty": 16.3265306122449
+      }
+    ],
+    "aggregate": {
+      "dice": {
+        "mean": 48.34537448178843,
+        "sd": 4.6585994021438175
+      },
+      "recall": {
+        "mean": 52.44051954456649,
+        "sd": 3.403709264738199
+      },
+      "empty": {
+        "mean": 22.959183673469386,
+        "sd": 6.392838819460034
+      }
+    }
+  },
+  "protocol": "60 epochs; validation-selected checkpoints; native mask size; threshold >0.5; per-image Dice/recall averaged within each seed, then mean and sample SD across 3 seeds; empty means pred_pixels=0; no retraining."
+}
