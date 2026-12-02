@@ -1,0 +1,13 @@
+{
+  "python_syntax": "passed",
+  "manifest_prepare": "1160/290; all files found; IDs disjoint",
+  "dataset_check": "2248 pairs match their fixed content fingerprints",
+  "aggregate_max_absolute_difference": 2.220446049250313e-16,
+  "aggregate_checks": "5 variants x 5 datasets x 4 metrics x mean/sample SD",
+  "etis_checks": "209 near-zero Dice, 202 low recall among these, 19 IDs empty in all seeds",
+  "backbone_download": "author-hosted file matches experiment SHA256",
+  "trained_checkpoints": "15 files hash-verified",
+  "plots": "generated from saved histories and geometry",
+  "fresh_inference": "BLOCKED: Windows application control WinError 4551 prevents torch shm.dll loading; no bypass attempted",
+  "training": "not rerun"
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "variant": "A",
+    "seed": 6018,
+    "filename": "A_seed6018.pth",
+    "sha256": "c9f0a4cc0f468e18caf24f1f294d087cee7cf3f13e7e92990fb94967c7e9e283",
+    "bytes": 108306991,
+    "best_epoch": 53,
+    "selection": "best validation Dice within 60 epochs",
+    "download_url": null
+  },
+  {
+    "variant": "A",
+    "seed": 6019,
+    "filename": "A_seed6019.pth",
+    "sha256": "39fd612830be38bb95d600cffbcc7b95197a0d88c1585f2817c118c1c946078b",
+    "bytes": 108306991,
+    "best_epoch": 47,
+    "selection": "best validation Dice within 60 epochs",
+    "download_url": null
+  },
+  {
+    "variant": "A",
+    "seed": 6020,
+    "filename": "A_seed6020.pth",
+    "sha256": "63f1462d7d687eb8dd9deef63589d671834c7926018b11e90781a3de1716dd1a",
+    "bytes": 108306991,
+    "best_epoch": 45,
+    "selection": "best validation Dice within 60 epochs",
+    "download_url": null
+  },
+  {
+    "variant": "B",
+    "seed": 6018,
+    "filename": "B_seed6018.pth",
+    "sha256": "f624d503590dfa56282b9ce61a51f625083e8b1ee1862cb9996b4b92ae1fd542",
+    "bytes": 108317575,
+    "best_epoch": 59,
+    "selection": "best validation Dice within 60 epochs",
+    "download_url": null
+  },
+  {
+    "variant": "B",
+    "seed": 6019,
+    "filename": "B_seed6019.pth",
+    "sha256": "9e5d0e2fdb8adedc0197c6a41363aadf59ca28b3227beb55d450a5f97901b132",
+    "bytes": 108317575,
+    "best_epoch": 51,
+    "selection": "best validation Dice within 60 epochs",
+    "download_url": null
+  },
+  {
+    "variant": "B",
+    "seed": 6020,
+    "filename": "B_seed6020.pth",
+    "sha256": "5eaf8ba24f54ca0c16ae92def86f1a96b131f7638318de01e9c8e2d62810b097",
+    "bytes": 108317575,
+    "best_epoch": 49,
+    "selection": "best validation Dice within 60 epochs",
+    "download_url": null
+  },
+  {
+    "variant": "C",
+    "seed": 6018,
+    "filename": "C_seed6018.pth",
+    "sha256": "a3848b6ec8e30994526794d7eeea9c2976f99de474dcf8ba52321342523dac98",
+    "bytes": 108317575,
+    "best_epoch": 53,
+    "selection": "best validation Dice within 60 epochs",
+    "download_url": null
+  },
+  {
+    "variant": "C",
+    "seed": 6019,
+    "filename": "C_seed6019.pth",
+    "sha256": "63769e04d4d4c2b4fb1a549c957951e3171daeeaa5758ade3d07929661f45b08",
+    "bytes": 108317575,
+    "best_epoch": 58,
+    "selection": "best validation Dice within 60 epochs",
+    "download_url": null
+  },
+  {
+    "variant": "C",
+    "seed": 6020,
+    "filename": "C_seed6020.pth",
+    "sha256": "e41ef8a4cc1be0f2f478330b037f47cc93e22eecdaa0f2a945a1ebbd1b8b8c2f",
+    "bytes": 108317575,
+    "best_epoch": 59,
+    "selection": "best validation Dice within 60 epochs",
+    "download_url": null
+  },
+  {
+    "variant": "B2",
+    "seed": 6018,
+    "filename": "B2_seed6018.pth",
+    "sha256": "0724d751443a9bb54767304472e5a589d817846112b0328e566f2d109d4d94aa",
+    "bytes": 108310519,
+    "best_epoch": 56,
+    "selection": "best validation Dice within 60 epochs",
+    "download_url": null
+  },
+  {
+    "variant": "B2",
+    "seed": 6019,
+    "filename": "B2_seed6019.pth",
+    "sha256": "d8ee130713205b021d717dad2e72a152bf4a96e51c9499149185166904942ef0",
+    "bytes": 108310519,
+    "best_epoch": 55,
+    "selection": "best validation Dice within 60 epochs",
+    "download_url": null
+  },
+  {
+    "variant": "B2",
+    "seed": 6020,
+    "filename": "B2_seed6020.pth",
+    "sha256": "b90f5f876acd309dbcc8729bce853ea1c8fa1381418cb0e470d7d9881c34663e",
+    "bytes": 108310519,
+    "best_epoch": 60,
+    "selection": "best validation Dice within 60 epochs",
+    "download_url": null
+  },
+  {
+    "variant": "C2",
+    "seed": 6018,
+    "filename": "C2_seed6018.pth",
+    "sha256": "86bb8161074001202ce6d088bc109d9e17cb05f18cfb56f5d87795e9d1bca1dd",
+    "bytes": 108310519,
+    "best_epoch": 48,
+    "selection": "best validation Dice within 60 epochs",
+    "download_url": null
+  },
+  {
+    "variant": "C2",
+    "seed": 6019,
+    "filename": "C2_seed6019.pth",
+    "sha256": "653f25e8604d8310069adf644f2d693779c8bbd37e4cb73e8b331ca3e91cba9b",
+    "bytes": 108310519,
+    "best_epoch": 42,
+    "selection": "best validation Dice within 60 epochs",
+    "download_url": null
+  },
+  {
+    "variant": "C2",
+    "seed": 6020,
+    "filename": "C2_seed6020.pth",
+    "sha256": "9b93b98b097cf7bfd50a8b520d522bfcb8ae3a503b35a8d34afbb94bbffb2f83",
+    "bytes": 108310519,
+    "best_epoch": 60,
+    "selection": "best validation Dice within 60 epochs",
+    "download_url": null
+  }
+]

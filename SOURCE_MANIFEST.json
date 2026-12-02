@@ -1,0 +1,42 @@
+{
+  "train_abc.py": {
+    "original_sha256": "00d8b01b08d2401d6de42f424202ceaa7af1797cdcbed73035fa0058cbb51201",
+    "packaged_sha256": "66acd59b73bcfab7d76ac4ec5cdb79afce938a991d573531d65b9550b117ab6b"
+  },
+  "baseline_lib/model.py": {
+    "original_sha256": "3e8c3178d5a4e9235eb33a02a5c1a6d230475ceb116c97dce9a7b33a3060aef5",
+    "packaged_sha256": "3e8c3178d5a4e9235eb33a02a5c1a6d230475ceb116c97dce9a7b33a3060aef5"
+  },
+  "baseline_lib/__init__.py": {
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "packaged_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline_lib/backbones/Res2Net_v1b.py": {
+    "original_sha256": "b8e8f8649b94aa2f720af9d02a66dd01ddc9c51abe952ce929edfd630ac5ac97",
+    "packaged_sha256": "b8e8f8649b94aa2f720af9d02a66dd01ddc9c51abe952ce929edfd630ac5ac97"
+  },
+  "baseline_lib/backbones/__init__.py": {
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "packaged_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline_lib/modules/attention_module.py": {
+    "original_sha256": "fcb2e206eadf024d327b71a3fb4e5a2edd7819b872569eae04c652e515a6cf28",
+    "packaged_sha256": "fcb2e206eadf024d327b71a3fb4e5a2edd7819b872569eae04c652e515a6cf28"
+  },
+  "baseline_lib/modules/context_module.py": {
+    "original_sha256": "d6286464fd77149088fae0bc03b95b0b4e8558e540b0671afd34126bee9ecbc0",
+    "packaged_sha256": "d6286464fd77149088fae0bc03b95b0b4e8558e540b0671afd34126bee9ecbc0"
+  },
+  "baseline_lib/modules/decoder_module.py": {
+    "original_sha256": "ad50799f30ba872310d8932a1382d6270d40dc3ab4f7e7d0c6d7c4488103928d",
+    "packaged_sha256": "ad50799f30ba872310d8932a1382d6270d40dc3ab4f7e7d0c6d7c4488103928d"
+  },
+  "baseline_lib/modules/layers.py": {
+    "original_sha256": "8600d193525b7b3785c67bbd02b65cbb7700de0f450cc033b7a62edf69a254f2",
+    "packaged_sha256": "8600d193525b7b3785c67bbd02b65cbb7700de0f450cc033b7a62edf69a254f2"
+  },
+  "baseline_lib/modules/__init__.py": {
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "packaged_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

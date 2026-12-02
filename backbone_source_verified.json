@@ -1,0 +1,8 @@
+{
+  "source_code_url": "https://raw.githubusercontent.com/Res2Net/Res2Net-PretrainedModels/master/res2net_v1b.py",
+  "download_url": "https://shanghuagao.oss-cn-beijing.aliyuncs.com/res2net/res2net50_v1b_26w_4s-3cf99910.pth",
+  "sha256": "3cf99910a0f1a4c9c43e707958179bf928b9cc81ed9297dc960fe07d1c46139c",
+  "matches_experiment": true,
+  "bytes": 103197949,
+  "checked_date": "2026-11-24"
+}
