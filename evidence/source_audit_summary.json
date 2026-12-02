@@ -1,0 +1,34 @@
+{
+  "split_counts": {
+    "train": {
+      "count": 1160,
+      "Kvasir-SEG": 720,
+      "CVC-ClinicDB": 440,
+      "sha256": "e4649df0817de6d7bb7fd23a086bc37c7231629edffd4898ef3e361811282d21"
+    },
+    "val": {
+      "count": 290,
+      "Kvasir-SEG": 180,
+      "CVC-ClinicDB": 110,
+      "sha256": "e21a2c87dafeefddbf0af8c6f3d3c5504226e2aa2771cea8480e4a89a15c9f3d"
+    }
+  },
+  "official_kvasir_complete": true,
+  "pixel_counts": [
+    {
+      "dataset": "CVC-ClinicDB",
+      "status": "exact RGB match",
+      "count": 550
+    },
+    {
+      "dataset": "Kvasir-SEG",
+      "status": "exact RGB match",
+      "count": 900
+    }
+  ],
+  "train_pool_test_id_overlap": {
+    "Kvasir": 0,
+    "CVC-ClinicDB": 0
+  },
+  "limitations": "All 1450 RGB images matched exactly. Kvasir reference is official; ClinicDB reference is a third-party public mirror. No claim of patient/video independence or annotation equality."
+}

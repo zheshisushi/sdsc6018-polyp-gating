@@ -1,0 +1,1 @@
+All records are from validation-selected 60-epoch runs. A/B/C use test_evaluation_60 (already using reference ClinicDB masks); B2/C2 use test_evaluation_location_20261111_094206. Do NOT merge clinicdb_reference_evaluation into these records: that historical folder belongs to the earlier budget.

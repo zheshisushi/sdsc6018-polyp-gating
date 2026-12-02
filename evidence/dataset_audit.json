@@ -1,0 +1,2442 @@
+{
+  "root": "<original-local>/data",
+  "datasets": [
+    {
+      "dataset": "TrainDataset",
+      "images": 1450,
+      "masks": 1450,
+      "missing_masks": [],
+      "missing_images": [],
+      "ambiguous_stems": [],
+      "readable_pairs": 1450,
+      "size_mismatches": 0,
+      "nonbinary_masks": 1028,
+      "empty_masks": 0,
+      "full_masks": 0,
+      "dimensions": {
+        "(384, 288)": 550,
+        "(622, 529)": 49,
+        "(1348, 1070)": 16,
+        "(619, 529)": 4,
+        "(622, 528)": 49,
+        "(617, 528)": 3,
+        "(626, 547)": 58,
+        "(621, 530)": 10,
+        "(1214, 1019)": 1,
+        "(570, 531)": 15,
+        "(622, 530)": 69,
+        "(611, 530)": 3,
+        "(622, 531)": 47,
+        "(626, 546)": 55,
+        "(623, 529)": 7,
+        "(609, 546)": 1,
+        "(620, 547)": 1,
+        "(594, 528)": 1,
+        "(624, 546)": 1,
+        "(607, 530)": 1,
+        "(571, 530)": 14,
+        "(481, 530)": 1,
+        "(560, 529)": 1,
+        "(616, 530)": 6,
+        "(621, 528)": 10,
+        "(605, 510)": 1,
+        "(623, 528)": 14,
+        "(519, 511)": 1,
+        "(459, 526)": 1,
+        "(600, 529)": 2,
+        "(622, 511)": 2,
+        "(480, 531)": 1,
+        "(619, 528)": 5,
+        "(615, 528)": 2,
+        "(601, 528)": 2,
+        "(549, 530)": 1,
+        "(570, 530)": 27,
+        "(536, 530)": 1,
+        "(577, 505)": 1,
+        "(612, 546)": 1,
+        "(621, 531)": 9,
+        "(616, 528)": 4,
+        "(590, 529)": 1,
+        "(627, 547)": 4,
+        "(617, 513)": 1,
+        "(566, 531)": 1,
+        "(619, 547)": 2,
+        "(613, 547)": 1,
+        "(572, 547)": 2,
+        "(576, 547)": 1,
+        "(570, 521)": 1,
+        "(562, 502)": 1,
+        "(568, 529)": 2,
+        "(621, 529)": 9,
+        "(611, 529)": 1,
+        "(525, 531)": 1,
+        "(605, 529)": 2,
+        "(587, 530)": 2,
+        "(571, 531)": 10,
+        "(576, 530)": 3,
+        "(530, 528)": 1,
+        "(332, 487)": 1,
+        "(613, 529)": 1,
+        "(600, 528)": 5,
+        "(598, 531)": 2,
+        "(623, 546)": 2,
+        "(621, 522)": 1,
+        "(617, 530)": 2,
+        "(612, 519)": 1,
+        "(613, 531)": 2,
+        "(616, 546)": 2,
+        "(621, 547)": 1,
+        "(584, 530)": 5,
+        "(598, 546)": 2,
+        "(591, 529)": 2,
+        "(625, 547)": 3,
+        "(577, 530)": 1,
+        "(605, 511)": 1,
+        "(592, 529)": 1,
+        "(597, 547)": 1,
+        "(511, 530)": 1,
+        "(543, 528)": 1,
+        "(605, 531)": 1,
+        "(484, 530)": 1,
+        "(603, 530)": 3,
+        "(474, 458)": 1,
+        "(608, 528)": 2,
+        "(614, 530)": 2,
+        "(557, 528)": 1,
+        "(597, 401)": 1,
+        "(592, 531)": 1,
+        "(558, 454)": 1,
+        "(612, 530)": 3,
+        "(528, 528)": 2,
+        "(557, 530)": 1,
+        "(559, 530)": 2,
+        "(465, 525)": 1,
+        "(609, 528)": 1,
+        "(602, 474)": 1,
+        "(607, 528)": 2,
+        "(613, 530)": 4,
+        "(605, 473)": 1,
+        "(614, 529)": 1,
+        "(610, 531)": 1,
+        "(598, 528)": 1,
+        "(568, 531)": 1,
+        "(551, 430)": 1,
+        "(564, 527)": 1,
+        "(541, 530)": 1,
+        "(524, 529)": 1,
+        "(596, 528)": 1,
+        "(626, 474)": 1,
+        "(1220, 1011)": 4,
+        "(612, 528)": 1,
+        "(616, 529)": 3,
+        "(593, 530)": 2,
+        "(554, 530)": 1,
+        "(586, 479)": 1,
+        "(615, 530)": 5,
+        "(617, 531)": 4,
+        "(1220, 1009)": 1,
+        "(593, 435)": 1,
+        "(553, 530)": 1,
+        "(562, 529)": 1,
+        "(626, 538)": 1,
+        "(586, 530)": 1,
+        "(598, 530)": 2,
+        "(401, 415)": 1,
+        "(611, 528)": 2,
+        "(605, 546)": 1,
+        "(575, 531)": 1,
+        "(592, 528)": 1,
+        "(595, 531)": 2,
+        "(618, 528)": 2,
+        "(510, 528)": 2,
+        "(1348, 1062)": 1,
+        "(612, 544)": 1,
+        "(569, 495)": 1,
+        "(616, 503)": 1,
+        "(604, 530)": 3,
+        "(618, 530)": 5,
+        "(621, 546)": 1,
+        "(615, 546)": 2,
+        "(570, 479)": 1,
+        "(495, 529)": 1,
+        "(583, 530)": 1,
+        "(567, 528)": 1,
+        "(613, 528)": 2,
+        "(617, 547)": 1,
+        "(597, 528)": 1,
+        "(609, 530)": 1,
+        "(570, 508)": 1,
+        "(557, 531)": 1,
+        "(623, 476)": 1,
+        "(620, 530)": 3,
+        "(580, 528)": 1,
+        "(557, 474)": 1,
+        "(558, 531)": 1,
+        "(581, 528)": 1,
+        "(599, 531)": 4,
+        "(599, 528)": 2,
+        "(614, 531)": 2,
+        "(570, 529)": 2,
+        "(590, 506)": 1,
+        "(1205, 1010)": 1,
+        "(595, 546)": 1,
+        "(609, 531)": 2,
+        "(578, 530)": 1,
+        "(564, 529)": 1,
+        "(1210, 1011)": 1,
+        "(590, 531)": 1,
+        "(622, 527)": 4,
+        "(446, 530)": 1,
+        "(625, 513)": 1,
+        "(620, 546)": 1,
+        "(597, 529)": 2,
+        "(601, 506)": 1,
+        "(622, 393)": 1,
+        "(616, 547)": 1,
+        "(610, 528)": 1,
+        "(535, 531)": 1,
+        "(586, 514)": 1,
+        "(594, 529)": 1,
+        "(561, 530)": 1,
+        "(592, 421)": 1,
+        "(599, 527)": 1,
+        "(504, 530)": 1,
+        "(545, 433)": 1,
+        "(541, 528)": 1,
+        "(465, 530)": 1,
+        "(600, 531)": 1,
+        "(594, 530)": 2,
+        "(590, 528)": 2,
+        "(611, 531)": 2,
+        "(612, 529)": 1,
+        "(561, 528)": 1,
+        "(569, 430)": 1,
+        "(547, 546)": 1,
+        "(592, 482)": 1,
+        "(605, 530)": 2,
+        "(625, 546)": 2,
+        "(615, 520)": 1,
+        "(560, 424)": 1,
+        "(545, 547)": 1,
+        "(595, 528)": 2,
+        "(603, 520)": 1,
+        "(529, 531)": 1,
+        "(552, 530)": 1,
+        "(574, 530)": 1,
+        "(421, 547)": 1,
+        "(608, 529)": 2,
+        "(622, 510)": 1,
+        "(620, 531)": 3,
+        "(619, 530)": 4,
+        "(612, 482)": 1,
+        "(605, 528)": 3,
+        "(622, 496)": 1,
+        "(540, 528)": 1,
+        "(618, 531)": 2,
+        "(610, 509)": 1,
+        "(597, 546)": 1,
+        "(522, 483)": 1,
+        "(568, 546)": 1,
+        "(589, 530)": 1,
+        "(561, 529)": 1,
+        "(370, 523)": 1,
+        "(571, 529)": 1,
+        "(584, 529)": 2,
+        "(620, 475)": 1,
+        "(477, 530)": 1,
+        "(494, 530)": 2,
+        "(568, 497)": 1,
+        "(599, 530)": 1,
+        "(575, 530)": 1,
+        "(554, 531)": 2,
+        "(396, 480)": 1,
+        "(622, 546)": 2,
+        "(443, 530)": 1,
+        "(570, 528)": 1,
+        "(618, 529)": 1,
+        "(618, 494)": 1,
+        "(580, 531)": 1,
+        "(546, 530)": 1,
+        "(622, 480)": 1,
+        "(509, 530)": 1,
+        "(621, 510)": 1,
+        "(602, 546)": 1,
+        "(615, 529)": 2,
+        "(552, 531)": 1,
+        "(569, 531)": 2,
+        "(502, 529)": 1,
+        "(622, 508)": 1,
+        "(563, 531)": 1,
+        "(621, 527)": 1,
+        "(612, 522)": 1,
+        "(564, 530)": 1,
+        "(537, 530)": 1,
+        "(1224, 1012)": 1,
+        "(571, 521)": 1,
+        "(562, 530)": 1,
+        "(604, 445)": 1,
+        "(1220, 1010)": 1,
+        "(577, 528)": 1,
+        "(571, 506)": 1,
+        "(619, 531)": 2,
+        "(588, 530)": 1,
+        "(572, 531)": 1,
+        "(572, 529)": 1,
+        "(576, 476)": 1,
+        "(547, 437)": 1,
+        "(606, 531)": 1,
+        "(475, 528)": 1,
+        "(623, 547)": 1,
+        "(596, 530)": 1,
+        "(591, 530)": 1,
+        "(562, 449)": 1,
+        "(566, 429)": 1,
+        "(551, 477)": 1,
+        "(556, 530)": 1,
+        "(581, 529)": 1,
+        "(611, 423)": 1,
+        "(549, 531)": 1,
+        "(604, 531)": 1,
+        "(590, 530)": 1,
+        "(540, 530)": 1,
+        "(589, 546)": 1,
+        "(582, 531)": 1,
+        "(554, 529)": 1,
+        "(606, 528)": 1,
+        "(451, 530)": 1,
+        "(593, 529)": 1,
+        "(602, 528)": 1,
+        "(548, 531)": 2,
+        "(520, 529)": 1,
+        "(531, 530)": 1,
+        "(437, 529)": 1,
+        "(577, 506)": 1,
+        "(469, 449)": 1,
+        "(581, 531)": 1,
+        "(619, 471)": 1,
+        "(570, 518)": 1,
+        "(617, 529)": 1,
+        "(566, 492)": 1,
+        "(605, 444)": 1,
+        "(614, 546)": 1,
+        "(720, 576)": 17,
+        "(1920, 1072)": 1,
+        "(621, 520)": 1,
+        "(603, 528)": 1,
+        "(585, 530)": 1
+      },
+      "mask_values_observed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        71,
+        73,
+        75,
+        76,
+        77,
+        79,
+        80,
+        81,
+        82,
+        83,
+        85,
+        86,
+        88,
+        90,
+        91,
+        92,
+        94,
+        96,
+        98,
+        99,
+        101,
+        104,
+        108,
+        109,
+        112,
+        113,
+        116,
+        117,
+        118,
+        119,
+        131,
+        135,
+        136,
+        154,
+        167,
+        178,
+        180,
+        181,
+        185,
+        196,
+        198,
+        214,
+        217,
+        219,
+        226,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255
+      ],
+      "foreground_fraction_range": [
+        0.003833912037037037,
+        0.8118197138419853
+      ]
+    },
+    {
+      "dataset": "CVC-300",
+      "images": 60,
+      "masks": 60,
+      "missing_masks": [],
+      "missing_images": [],
+      "ambiguous_stems": [],
+      "readable_pairs": 60,
+      "size_mismatches": 0,
+      "nonbinary_masks": 0,
+      "empty_masks": 0,
+      "full_masks": 0,
+      "dimensions": {
+        "(574, 500)": 60
+      },
+      "mask_values_observed": [
+        0,
+        255
+      ],
+      "foreground_fraction_range": [
+        0.005466898954703833,
+        0.184198606271777
+      ]
+    },
+    {
+      "dataset": "CVC-ClinicDB",
+      "images": 62,
+      "masks": 62,
+      "missing_masks": [],
+      "missing_images": [],
+      "ambiguous_stems": [],
+      "readable_pairs": 62,
+      "size_mismatches": 0,
+      "nonbinary_masks": 10,
+      "empty_masks": 0,
+      "full_masks": 0,
+      "dimensions": {
+        "(384, 288)": 62
+      },
+      "mask_values_observed": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        38,
+        44,
+        49,
+        50,
+        51,
+        53,
+        56,
+        64,
+        66,
+        73,
+        77,
+        80,
+        82,
+        85,
+        88,
+        91,
+        96,
+        98,
+        112,
+        255
+      ],
+      "foreground_fraction_range": [
+        0.003372757523148148,
+        0.4588035300925926
+      ]
+    },
+    {
+      "dataset": "CVC-ColonDB",
+      "images": 380,
+      "masks": 380,
+      "missing_masks": [],
+      "missing_images": [],
+      "ambiguous_stems": [],
+      "readable_pairs": 380,
+      "size_mismatches": 0,
+      "nonbinary_masks": 0,
+      "empty_masks": 0,
+      "full_masks": 0,
+      "dimensions": {
+        "(574, 500)": 380
+      },
+      "mask_values_observed": [
+        0,
+        255
+      ],
+      "foreground_fraction_range": [
+        0.0029825783972125437,
+        0.6315261324041812
+      ]
+    },
+    {
+      "dataset": "ETIS-LaribPolypDB",
+      "images": 196,
+      "masks": 196,
+      "missing_masks": [],
+      "missing_images": [],
+      "ambiguous_stems": [],
+      "readable_pairs": 196,
+      "size_mismatches": 0,
+      "nonbinary_masks": 0,
+      "empty_masks": 0,
+      "full_masks": 0,
+      "dimensions": {
+        "(1225, 966)": 196
+      },
+      "mask_values_observed": [
+        0,
+        255
+      ],
+      "foreground_fraction_range": [
+        0.0010622385600202813,
+        0.2905437951578147
+      ]
+    },
+    {
+      "dataset": "Kvasir",
+      "images": 100,
+      "masks": 100,
+      "missing_masks": [],
+      "missing_images": [],
+      "ambiguous_stems": [],
+      "readable_pairs": 100,
+      "size_mismatches": 0,
+      "nonbinary_masks": 100,
+      "empty_masks": 0,
+      "full_masks": 0,
+      "dimensions": {
+        "(626, 546)": 6,
+        "(622, 529)": 7,
+        "(616, 528)": 2,
+        "(626, 547)": 8,
+        "(622, 547)": 1,
+        "(607, 530)": 1,
+        "(615, 529)": 1,
+        "(616, 530)": 1,
+        "(616, 529)": 1,
+        "(570, 531)": 4,
+        "(622, 528)": 4,
+        "(490, 531)": 1,
+        "(621, 530)": 1,
+        "(599, 531)": 2,
+        "(602, 528)": 1,
+        "(605, 528)": 1,
+        "(588, 528)": 1,
+        "(569, 518)": 1,
+        "(603, 531)": 1,
+        "(566, 530)": 1,
+        "(594, 528)": 1,
+        "(570, 530)": 6,
+        "(621, 529)": 3,
+        "(620, 529)": 1,
+        "(617, 529)": 1,
+        "(622, 530)": 9,
+        "(627, 547)": 1,
+        "(617, 531)": 1,
+        "(593, 530)": 1,
+        "(622, 531)": 3,
+        "(1220, 1010)": 1,
+        "(586, 528)": 1,
+        "(598, 531)": 1,
+        "(621, 547)": 1,
+        "(585, 546)": 1,
+        "(551, 531)": 1,
+        "(606, 530)": 1,
+        "(601, 526)": 1,
+        "(568, 352)": 1,
+        "(623, 529)": 1,
+        "(547, 530)": 1,
+        "(554, 529)": 1,
+        "(609, 505)": 1,
+        "(570, 529)": 1,
+        "(562, 530)": 1,
+        "(565, 530)": 1,
+        "(592, 527)": 1,
+        "(590, 528)": 1,
+        "(622, 504)": 1,
+        "(622, 484)": 1,
+        "(569, 530)": 1,
+        "(620, 530)": 1,
+        "(596, 508)": 1,
+        "(614, 528)": 1,
+        "(575, 509)": 1,
+        "(615, 490)": 1,
+        "(1348, 1070)": 1
+      },
+      "mask_values_observed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255
+      ],
+      "foreground_fraction_range": [
+        0.0069118181517824695,
+        0.6148134865881753
+      ]
+    }
+  ],
+  "total_pairs": 2248,
+  "problems": [],
+  "exact_rgb_duplicate_groups": [
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "149",
+        "mask_sha256": "31df94cc01e9f63dfa7340e14fb76b2bd7ecea5b77baed0c128bf7da7e7c343d"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "149",
+        "mask_sha256": "31df94cc01e9f63dfa7340e14fb76b2bd7ecea5b77baed0c128bf7da7e7c343d"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "150",
+        "mask_sha256": "f42f6fb138c5e5dec115e1f02b341e37d2e270062de89006328674312f202eca"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "150",
+        "mask_sha256": "f42f6fb138c5e5dec115e1f02b341e37d2e270062de89006328674312f202eca"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "151",
+        "mask_sha256": "0d9647300869759cdf2636945d2dd449f22e94d6301dae4eba8eabcb4c339d13"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "151",
+        "mask_sha256": "0d9647300869759cdf2636945d2dd449f22e94d6301dae4eba8eabcb4c339d13"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "152",
+        "mask_sha256": "4f2b409c715046d4fb809db78d0da5c731e3471d0fb154d18caabc6370f19b29"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "152",
+        "mask_sha256": "4f2b409c715046d4fb809db78d0da5c731e3471d0fb154d18caabc6370f19b29"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "153",
+        "mask_sha256": "82929ae73dc707a9eaeb92f03612b291267911dceafdfe6b9ddb80d775405877"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "153",
+        "mask_sha256": "82929ae73dc707a9eaeb92f03612b291267911dceafdfe6b9ddb80d775405877"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "154",
+        "mask_sha256": "f90d1bcd8b7752cbdf013986d73339c1ae6e54463ff760bb149fc45f354f720f"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "154",
+        "mask_sha256": "f90d1bcd8b7752cbdf013986d73339c1ae6e54463ff760bb149fc45f354f720f"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "155",
+        "mask_sha256": "028aa323273398e5448684012ff571a771e668788257bbde8ddd85a3af3262fc"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "155",
+        "mask_sha256": "028aa323273398e5448684012ff571a771e668788257bbde8ddd85a3af3262fc"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "156",
+        "mask_sha256": "4dff77182bdc60f378dc8a0fa079e954b5ebc550479abc9707e51be7f1fa225b"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "156",
+        "mask_sha256": "4dff77182bdc60f378dc8a0fa079e954b5ebc550479abc9707e51be7f1fa225b"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "157",
+        "mask_sha256": "027e30bed35706e7e23836d73eeee20ce08ad26e73d43f3fdd306b9cdb63f8ec"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "157",
+        "mask_sha256": "027e30bed35706e7e23836d73eeee20ce08ad26e73d43f3fdd306b9cdb63f8ec"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "158",
+        "mask_sha256": "ea6c1660ff99d6c5d4ed44a653c94ce2c3a07b5f15310d0a81ba9761af9aa427"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "158",
+        "mask_sha256": "ea6c1660ff99d6c5d4ed44a653c94ce2c3a07b5f15310d0a81ba9761af9aa427"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "159",
+        "mask_sha256": "2314944356a377e779f2346826e688a89b833804baf943a9a58b75a7357679f1"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "159",
+        "mask_sha256": "2314944356a377e779f2346826e688a89b833804baf943a9a58b75a7357679f1"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "160",
+        "mask_sha256": "730611f47c4ecb0ddae2dce245cf718204988257b1c4c62574f702679a970679"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "160",
+        "mask_sha256": "730611f47c4ecb0ddae2dce245cf718204988257b1c4c62574f702679a970679"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "161",
+        "mask_sha256": "91d3d6e8b163ca91a44529c472caa6a3617de08ea516640aedf2c56677fe7a54"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "161",
+        "mask_sha256": "91d3d6e8b163ca91a44529c472caa6a3617de08ea516640aedf2c56677fe7a54"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "162",
+        "mask_sha256": "e30bdf9aabd54c5b4132462033e5d155f3f0c6c4d5a7ea47be197ce9d977c3e8"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "162",
+        "mask_sha256": "e30bdf9aabd54c5b4132462033e5d155f3f0c6c4d5a7ea47be197ce9d977c3e8"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "163",
+        "mask_sha256": "92bb7ad7e6496b0d2f5a2a9f907a37b05b2ae575b4a81b66060cadccafb6ba79"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "163",
+        "mask_sha256": "92bb7ad7e6496b0d2f5a2a9f907a37b05b2ae575b4a81b66060cadccafb6ba79"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "164",
+        "mask_sha256": "ed96c783f53e8c012919d5c5aea33ea00900bfaf34e5877e9775661f537a1c1b"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "164",
+        "mask_sha256": "ed96c783f53e8c012919d5c5aea33ea00900bfaf34e5877e9775661f537a1c1b"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "165",
+        "mask_sha256": "9a94b59d00e388fcc3cc8de1b8215ca499a3a53ddb7266b55497c99906abd87e"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "165",
+        "mask_sha256": "9a94b59d00e388fcc3cc8de1b8215ca499a3a53ddb7266b55497c99906abd87e"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "166",
+        "mask_sha256": "5b09cce271f7b390308add0f942c6a17ba7e5cece8e2d6bf43d7d5245971e930"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "166",
+        "mask_sha256": "5b09cce271f7b390308add0f942c6a17ba7e5cece8e2d6bf43d7d5245971e930"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "167",
+        "mask_sha256": "ac1576894e013f6fa01f70c1a5f5b20238c996fdd17291c51e5facfa123e676d"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "167",
+        "mask_sha256": "ac1576894e013f6fa01f70c1a5f5b20238c996fdd17291c51e5facfa123e676d"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "168",
+        "mask_sha256": "91f88bebea0a6ffb6d3f72284d47f986902c45f81326983e63400d38a1079036"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "168",
+        "mask_sha256": "91f88bebea0a6ffb6d3f72284d47f986902c45f81326983e63400d38a1079036"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "169",
+        "mask_sha256": "c582b60a78a13d9eb25df9a858e8f02d410785807d416dcbecf8e32ba46ccf43"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "169",
+        "mask_sha256": "c582b60a78a13d9eb25df9a858e8f02d410785807d416dcbecf8e32ba46ccf43"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "170",
+        "mask_sha256": "7d6eaba78bd4c369722e20d19e966d950e9b11c7ed0ef87e07d27557e2ebc866"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "170",
+        "mask_sha256": "7d6eaba78bd4c369722e20d19e966d950e9b11c7ed0ef87e07d27557e2ebc866"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "171",
+        "mask_sha256": "4418092648c00c4ac605ebd411e19b46393a689bbf42825e4f473403e79a73d2"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "171",
+        "mask_sha256": "4418092648c00c4ac605ebd411e19b46393a689bbf42825e4f473403e79a73d2"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "172",
+        "mask_sha256": "0f2527a4f1b3c7d5126655fbc9ec92228dc171122fae7c063d249db08bddec0f"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "172",
+        "mask_sha256": "0f2527a4f1b3c7d5126655fbc9ec92228dc171122fae7c063d249db08bddec0f"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "173",
+        "mask_sha256": "29f98af5abf27b083b1c08d2ec0a459d50e363933cd9487d68d40e4d0f033c6d"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "173",
+        "mask_sha256": "29f98af5abf27b083b1c08d2ec0a459d50e363933cd9487d68d40e4d0f033c6d"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "174",
+        "mask_sha256": "6d4f5eb7d46ea2e89879f0fd9eb441370d45975aa30e8c9f62ed498555db0219"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "174",
+        "mask_sha256": "6d4f5eb7d46ea2e89879f0fd9eb441370d45975aa30e8c9f62ed498555db0219"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "175",
+        "mask_sha256": "494a456bd2a48ab8aa7b2e5fd16a2260699b8e88587fcb3b8d82ff98b670c446"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "175",
+        "mask_sha256": "494a456bd2a48ab8aa7b2e5fd16a2260699b8e88587fcb3b8d82ff98b670c446"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "176",
+        "mask_sha256": "673bfece5933d5b65e5443bb6064aae4e0d972251b4e4bc3d02d65baad1095cf"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "176",
+        "mask_sha256": "673bfece5933d5b65e5443bb6064aae4e0d972251b4e4bc3d02d65baad1095cf"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "177",
+        "mask_sha256": "8661f70f788770032ab2e83d12ee3aef8ecb9ff4123da9b2b956bf077d8d5314"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "177",
+        "mask_sha256": "8661f70f788770032ab2e83d12ee3aef8ecb9ff4123da9b2b956bf077d8d5314"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "178",
+        "mask_sha256": "0f3816f019670eae307a7b3a712d486c540d8c73452ee7a52ac730f81095eb39"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "178",
+        "mask_sha256": "0f3816f019670eae307a7b3a712d486c540d8c73452ee7a52ac730f81095eb39"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "179",
+        "mask_sha256": "305c7d96842d5e542b759521ec85ba0cf2200343e87da5c31ed6049a42f85721"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "179",
+        "mask_sha256": "305c7d96842d5e542b759521ec85ba0cf2200343e87da5c31ed6049a42f85721"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "180",
+        "mask_sha256": "234f9372fde434529fb3246705eb22df0efc7591c7dfff1d44270bc8546cdc3d"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "180",
+        "mask_sha256": "234f9372fde434529fb3246705eb22df0efc7591c7dfff1d44270bc8546cdc3d"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "181",
+        "mask_sha256": "417fc4fbf143adaa7752a4b840bca19fa9f92cc3f19a1afbc9091e1d7d916197"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "181",
+        "mask_sha256": "417fc4fbf143adaa7752a4b840bca19fa9f92cc3f19a1afbc9091e1d7d916197"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "182",
+        "mask_sha256": "00f1543deee25a6a04ce6e71900ade32e0990b813a384cf1e48a1bb6ee251d0a"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "182",
+        "mask_sha256": "00f1543deee25a6a04ce6e71900ade32e0990b813a384cf1e48a1bb6ee251d0a"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "183",
+        "mask_sha256": "aa34190f1b47d538e7696a50df90c24b0a542a437cee4d860bc16098ea000d2b"
+      },
+      {
+        "dataset": "CVC-300",
+        "stem": "198",
+        "mask_sha256": "ee0419470dd7bb624985e4cc4cee2a6669843446c742dc58bcf477d5d8406f61"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "183",
+        "mask_sha256": "aa34190f1b47d538e7696a50df90c24b0a542a437cee4d860bc16098ea000d2b"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "198",
+        "mask_sha256": "ee0419470dd7bb624985e4cc4cee2a6669843446c742dc58bcf477d5d8406f61"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "184",
+        "mask_sha256": "82f12ba5714dde9cffc9820993e50269485833388bf266f8a677b5c9add8ceef"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "184",
+        "mask_sha256": "82f12ba5714dde9cffc9820993e50269485833388bf266f8a677b5c9add8ceef"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "185",
+        "mask_sha256": "244b5eb942278135ae1570ce89794f48387dcd8dceb6b3274aaaf504b1caf71f"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "185",
+        "mask_sha256": "244b5eb942278135ae1570ce89794f48387dcd8dceb6b3274aaaf504b1caf71f"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "186",
+        "mask_sha256": "3423e30d4bdf3a11fb212a509cdc3a1e9118dbb7c90ba27f578b59f4098fa7a5"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "186",
+        "mask_sha256": "3423e30d4bdf3a11fb212a509cdc3a1e9118dbb7c90ba27f578b59f4098fa7a5"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "187",
+        "mask_sha256": "60622ec3d2a847ef134be4c8f77621d8be8b7e6bd04038c5c745ba3e9c48a5db"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "187",
+        "mask_sha256": "60622ec3d2a847ef134be4c8f77621d8be8b7e6bd04038c5c745ba3e9c48a5db"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "188",
+        "mask_sha256": "1644ea58917325e38f0ee6627a59e6d48fa102384af0e7d257d296efadff9470"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "188",
+        "mask_sha256": "1644ea58917325e38f0ee6627a59e6d48fa102384af0e7d257d296efadff9470"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "189",
+        "mask_sha256": "10f10222492c8517550cebda1bbdd04900f33105f58275857ab188a56698e2e0"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "189",
+        "mask_sha256": "10f10222492c8517550cebda1bbdd04900f33105f58275857ab188a56698e2e0"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "190",
+        "mask_sha256": "eed47d9afb4f6f50ab0df9f3c0381d54084291f5e154a8fd37af64b32fd26b88"
+      },
+      {
+        "dataset": "CVC-300",
+        "stem": "203",
+        "mask_sha256": "aa68859be9d56b337e6bd1f8a95fd2c3bc7dfebcd114541c04f59ada0f0b31b6"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "190",
+        "mask_sha256": "eed47d9afb4f6f50ab0df9f3c0381d54084291f5e154a8fd37af64b32fd26b88"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "203",
+        "mask_sha256": "aa68859be9d56b337e6bd1f8a95fd2c3bc7dfebcd114541c04f59ada0f0b31b6"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "191",
+        "mask_sha256": "703c628488b98555760d56163b03d04c4b666587bc0582fc5a7aa551a9344a80"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "191",
+        "mask_sha256": "703c628488b98555760d56163b03d04c4b666587bc0582fc5a7aa551a9344a80"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "192",
+        "mask_sha256": "105ca3827c95a3063996f25e012b4115183b9efc4aeec0f44dba546083f0904e"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "192",
+        "mask_sha256": "105ca3827c95a3063996f25e012b4115183b9efc4aeec0f44dba546083f0904e"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "193",
+        "mask_sha256": "3d3798b2d2f2e9929dac76d6b219a337036ef272dfacb7d90d8c7638b58db993"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "193",
+        "mask_sha256": "3d3798b2d2f2e9929dac76d6b219a337036ef272dfacb7d90d8c7638b58db993"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "194",
+        "mask_sha256": "87edc88792963ddaf962ebccc38083635ce38a379bebfb6b2932bebbd499c6f7"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "194",
+        "mask_sha256": "87edc88792963ddaf962ebccc38083635ce38a379bebfb6b2932bebbd499c6f7"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "195",
+        "mask_sha256": "cf58d7feb599687a618917b4d4cec3a5e5affe2a43ec34a0de36c3fda951e632"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "195",
+        "mask_sha256": "cf58d7feb599687a618917b4d4cec3a5e5affe2a43ec34a0de36c3fda951e632"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "196",
+        "mask_sha256": "f4ebba15d5a915fd2eb6e40ea736728bca0b5f0946300dda18a5fb00b4f844bc"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "196",
+        "mask_sha256": "f4ebba15d5a915fd2eb6e40ea736728bca0b5f0946300dda18a5fb00b4f844bc"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "197",
+        "mask_sha256": "a0a0346e5b0463552ef608a3d93d844528f6753e5063714294a2f29af2837e35"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "197",
+        "mask_sha256": "a0a0346e5b0463552ef608a3d93d844528f6753e5063714294a2f29af2837e35"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "199",
+        "mask_sha256": "8f2bf299f584b03c629b035d87326fcb534617eeb7de7ff4551671b4ce29f2c1"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "199",
+        "mask_sha256": "8f2bf299f584b03c629b035d87326fcb534617eeb7de7ff4551671b4ce29f2c1"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "200",
+        "mask_sha256": "e987a3e99ca0f35cec355c8fd95e8e05b447b0fd3ecac5535ed2ec67e5d54e1e"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "200",
+        "mask_sha256": "b524fffcfe38352dd9a7045f1027eb15b01ade6a2e0d88a92a46c76deebdb891"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "201",
+        "mask_sha256": "1f46fc98cfae5e771250e126011558c69d554b9f2e7a3485146ecd73ca61fad1"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "201",
+        "mask_sha256": "1f46fc98cfae5e771250e126011558c69d554b9f2e7a3485146ecd73ca61fad1"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "202",
+        "mask_sha256": "e984670659dd31ab65367cf32c9e8c35d09c4dbbfc1b7d4007a5a4958f739b59"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "202",
+        "mask_sha256": "e984670659dd31ab65367cf32c9e8c35d09c4dbbfc1b7d4007a5a4958f739b59"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "204",
+        "mask_sha256": "d8a9b882693f402e46225c0bb5ddc0b2388b52988f3380bd7aeca98adb44a1cc"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "204",
+        "mask_sha256": "d8a9b882693f402e46225c0bb5ddc0b2388b52988f3380bd7aeca98adb44a1cc"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "205",
+        "mask_sha256": "cc87b61b72c1227cfe4ee9b74d09ea3baafbde4312d4afa321087ed4b3ff253a"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "205",
+        "mask_sha256": "cc87b61b72c1227cfe4ee9b74d09ea3baafbde4312d4afa321087ed4b3ff253a"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "206",
+        "mask_sha256": "e9b101a279a4b2818d21a7a8635c8de46ed5a45149245f333852d1e6896f9eef"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "206",
+        "mask_sha256": "e9b101a279a4b2818d21a7a8635c8de46ed5a45149245f333852d1e6896f9eef"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "207",
+        "mask_sha256": "04369030b37f1a6f7d5da796a0cdde1d11414e2898f8ab13c1b924fb8ae2f7c1"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "207",
+        "mask_sha256": "04369030b37f1a6f7d5da796a0cdde1d11414e2898f8ab13c1b924fb8ae2f7c1"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "208",
+        "mask_sha256": "216a82f71c1e512d706c3ef7673febea28ce1b402210f79e4e10099105698fda"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "208",
+        "mask_sha256": "216a82f71c1e512d706c3ef7673febea28ce1b402210f79e4e10099105698fda"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "108",
+        "mask_sha256": "e1941e060ab57216b537df0931fef921d81a3d857544cfc0eef7c108a1543e4a"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "139",
+        "mask_sha256": "5de225df82df71c33ce4a9c8c5db0a9394641a8c247539975ebba6e8ea21d754"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "147",
+        "mask_sha256": "3429e96b9561c9fe427a42287ee6da9135407ce85129f0dc27167643d5ebb620"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "98",
+        "mask_sha256": "3429e96b9561c9fe427a42287ee6da9135407ce85129f0dc27167643d5ebb620"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "148",
+        "mask_sha256": "3f056a10030a9797bd132020ab80dd8e385d5ca62534cbc372c10fe877d55c1c"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "99",
+        "mask_sha256": "3f056a10030a9797bd132020ab80dd8e385d5ca62534cbc372c10fe877d55c1c"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "242",
+        "mask_sha256": "10caf23bae152e9f3c8aaa3d335f9e9eb96886f7ed35fc6de10062d660d36eb0"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "245",
+        "mask_sha256": "10caf23bae152e9f3c8aaa3d335f9e9eb96886f7ed35fc6de10062d660d36eb0"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "248",
+        "mask_sha256": "10caf23bae152e9f3c8aaa3d335f9e9eb96886f7ed35fc6de10062d660d36eb0"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "251",
+        "mask_sha256": "10caf23bae152e9f3c8aaa3d335f9e9eb96886f7ed35fc6de10062d660d36eb0"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "254",
+        "mask_sha256": "10caf23bae152e9f3c8aaa3d335f9e9eb96886f7ed35fc6de10062d660d36eb0"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "257",
+        "mask_sha256": "10caf23bae152e9f3c8aaa3d335f9e9eb96886f7ed35fc6de10062d660d36eb0"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "260",
+        "mask_sha256": "10caf23bae152e9f3c8aaa3d335f9e9eb96886f7ed35fc6de10062d660d36eb0"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "263",
+        "mask_sha256": "10caf23bae152e9f3c8aaa3d335f9e9eb96886f7ed35fc6de10062d660d36eb0"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "243",
+        "mask_sha256": "f6e4636c5bbdc8a6816bef9932b1ca1fc1007d4f1c8b88ba2b083fe27e0b6cfe"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "246",
+        "mask_sha256": "f6e4636c5bbdc8a6816bef9932b1ca1fc1007d4f1c8b88ba2b083fe27e0b6cfe"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "249",
+        "mask_sha256": "f6e4636c5bbdc8a6816bef9932b1ca1fc1007d4f1c8b88ba2b083fe27e0b6cfe"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "252",
+        "mask_sha256": "f6e4636c5bbdc8a6816bef9932b1ca1fc1007d4f1c8b88ba2b083fe27e0b6cfe"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "255",
+        "mask_sha256": "f6e4636c5bbdc8a6816bef9932b1ca1fc1007d4f1c8b88ba2b083fe27e0b6cfe"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "258",
+        "mask_sha256": "f6e4636c5bbdc8a6816bef9932b1ca1fc1007d4f1c8b88ba2b083fe27e0b6cfe"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "261",
+        "mask_sha256": "f6e4636c5bbdc8a6816bef9932b1ca1fc1007d4f1c8b88ba2b083fe27e0b6cfe"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "244",
+        "mask_sha256": "81de8bb42e0a4fabce65712c27ad7775c60be07345bacbccc0e605abd5dfce35"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "247",
+        "mask_sha256": "81de8bb42e0a4fabce65712c27ad7775c60be07345bacbccc0e605abd5dfce35"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "250",
+        "mask_sha256": "81de8bb42e0a4fabce65712c27ad7775c60be07345bacbccc0e605abd5dfce35"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "253",
+        "mask_sha256": "81de8bb42e0a4fabce65712c27ad7775c60be07345bacbccc0e605abd5dfce35"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "256",
+        "mask_sha256": "81de8bb42e0a4fabce65712c27ad7775c60be07345bacbccc0e605abd5dfce35"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "259",
+        "mask_sha256": "81de8bb42e0a4fabce65712c27ad7775c60be07345bacbccc0e605abd5dfce35"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "262",
+        "mask_sha256": "81de8bb42e0a4fabce65712c27ad7775c60be07345bacbccc0e605abd5dfce35"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "264",
+        "mask_sha256": "d18fb53c99522e5607254819e5f01dcac5b22280fad7eca1999850aa291513d6"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "271",
+        "mask_sha256": "d18fb53c99522e5607254819e5f01dcac5b22280fad7eca1999850aa291513d6"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "265",
+        "mask_sha256": "70eba4b1fc2c25d01238cea460a74306d874ab70ad8bffd0e321afd06dd2f8f0"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "272",
+        "mask_sha256": "70eba4b1fc2c25d01238cea460a74306d874ab70ad8bffd0e321afd06dd2f8f0"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "274",
+        "mask_sha256": "6d12aed42aee9d8269cb42cf165a9001d946b8f1aff391df11f4b3831129cabd"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "294",
+        "mask_sha256": "6d12aed42aee9d8269cb42cf165a9001d946b8f1aff391df11f4b3831129cabd"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "275",
+        "mask_sha256": "331dacd0f90454fd7052edae312c74c1b00ce59e6a0cd060e5ddffe512fa18cc"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "295",
+        "mask_sha256": "331dacd0f90454fd7052edae312c74c1b00ce59e6a0cd060e5ddffe512fa18cc"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "276",
+        "mask_sha256": "43ce5c5e72bb2280b43d6af3f5e5069209553e1611672d4a22fa882f3967b167"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "289",
+        "mask_sha256": "23bb6786c298ab6f5576813ebbb518cd03678edb243fddc254e1f26707fc4bf9"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "296",
+        "mask_sha256": "43ce5c5e72bb2280b43d6af3f5e5069209553e1611672d4a22fa882f3967b167"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "277",
+        "mask_sha256": "ef7c5ebe3164abaa567ebc06fc73f863c99c66d24dea0dd6d42023362f905dc7"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "297",
+        "mask_sha256": "ef7c5ebe3164abaa567ebc06fc73f863c99c66d24dea0dd6d42023362f905dc7"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "278",
+        "mask_sha256": "95b165d96c62997d3d022c5f9aa8e23c2d9a6d32903ea09ed0cf4f2e3abb6faf"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "298",
+        "mask_sha256": "95b165d96c62997d3d022c5f9aa8e23c2d9a6d32903ea09ed0cf4f2e3abb6faf"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "279",
+        "mask_sha256": "908a0edd02eb4c78f573c2f3c206d73e6d7db1bd3ca5dce8ff638bd60f433ca9"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "299",
+        "mask_sha256": "908a0edd02eb4c78f573c2f3c206d73e6d7db1bd3ca5dce8ff638bd60f433ca9"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "280",
+        "mask_sha256": "d319ec84d98a41fb3e7e0cb61c9906a205373f459812ad38797b1ec477e95cf3"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "300",
+        "mask_sha256": "d319ec84d98a41fb3e7e0cb61c9906a205373f459812ad38797b1ec477e95cf3"
+      }
+    ],
+    [
+      {
+        "dataset": "ETIS-LaribPolypDB",
+        "stem": "127",
+        "mask_sha256": "5d50df3b4e6644ac8e2ddb6ecf0f5d436c943e3b9f5015d75ed287c9f295b9c3"
+      },
+      {
+        "dataset": "ETIS-LaribPolypDB",
+        "stem": "131",
+        "mask_sha256": "7ce73594801ab928d0d9270a73bce5ea0cd2dcb6c28dcbfb2a12cf5f3ac56fc3"
+      }
+    ],
+    [
+      {
+        "dataset": "ETIS-LaribPolypDB",
+        "stem": "172",
+        "mask_sha256": "7b75d560b3bc9524266a45bdbbc08ee884e4c6390a95671d31d983eb048d11ad"
+      },
+      {
+        "dataset": "ETIS-LaribPolypDB",
+        "stem": "175",
+        "mask_sha256": "dd5219ae59aabe15239a6dd567d8267f9cec7a99af7ff9fe6ea2f42eeb1ef09c"
+      }
+    ],
+    [
+      {
+        "dataset": "ETIS-LaribPolypDB",
+        "stem": "20",
+        "mask_sha256": "dc58e9938c64514e37a275a7528d4e886a8ea3dfb9310c539bff9f310e6334f3"
+      },
+      {
+        "dataset": "ETIS-LaribPolypDB",
+        "stem": "22",
+        "mask_sha256": "4c93ff177b07cfa4687122d946c43c361c144280ffb2be567ea32f984da00eea"
+      }
+    ]
+  ],
+  "cross_dataset_duplicate_groups": [
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "149",
+        "mask_sha256": "31df94cc01e9f63dfa7340e14fb76b2bd7ecea5b77baed0c128bf7da7e7c343d"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "149",
+        "mask_sha256": "31df94cc01e9f63dfa7340e14fb76b2bd7ecea5b77baed0c128bf7da7e7c343d"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "150",
+        "mask_sha256": "f42f6fb138c5e5dec115e1f02b341e37d2e270062de89006328674312f202eca"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "150",
+        "mask_sha256": "f42f6fb138c5e5dec115e1f02b341e37d2e270062de89006328674312f202eca"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "151",
+        "mask_sha256": "0d9647300869759cdf2636945d2dd449f22e94d6301dae4eba8eabcb4c339d13"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "151",
+        "mask_sha256": "0d9647300869759cdf2636945d2dd449f22e94d6301dae4eba8eabcb4c339d13"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "152",
+        "mask_sha256": "4f2b409c715046d4fb809db78d0da5c731e3471d0fb154d18caabc6370f19b29"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "152",
+        "mask_sha256": "4f2b409c715046d4fb809db78d0da5c731e3471d0fb154d18caabc6370f19b29"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "153",
+        "mask_sha256": "82929ae73dc707a9eaeb92f03612b291267911dceafdfe6b9ddb80d775405877"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "153",
+        "mask_sha256": "82929ae73dc707a9eaeb92f03612b291267911dceafdfe6b9ddb80d775405877"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "154",
+        "mask_sha256": "f90d1bcd8b7752cbdf013986d73339c1ae6e54463ff760bb149fc45f354f720f"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "154",
+        "mask_sha256": "f90d1bcd8b7752cbdf013986d73339c1ae6e54463ff760bb149fc45f354f720f"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "155",
+        "mask_sha256": "028aa323273398e5448684012ff571a771e668788257bbde8ddd85a3af3262fc"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "155",
+        "mask_sha256": "028aa323273398e5448684012ff571a771e668788257bbde8ddd85a3af3262fc"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "156",
+        "mask_sha256": "4dff77182bdc60f378dc8a0fa079e954b5ebc550479abc9707e51be7f1fa225b"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "156",
+        "mask_sha256": "4dff77182bdc60f378dc8a0fa079e954b5ebc550479abc9707e51be7f1fa225b"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "157",
+        "mask_sha256": "027e30bed35706e7e23836d73eeee20ce08ad26e73d43f3fdd306b9cdb63f8ec"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "157",
+        "mask_sha256": "027e30bed35706e7e23836d73eeee20ce08ad26e73d43f3fdd306b9cdb63f8ec"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "158",
+        "mask_sha256": "ea6c1660ff99d6c5d4ed44a653c94ce2c3a07b5f15310d0a81ba9761af9aa427"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "158",
+        "mask_sha256": "ea6c1660ff99d6c5d4ed44a653c94ce2c3a07b5f15310d0a81ba9761af9aa427"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "159",
+        "mask_sha256": "2314944356a377e779f2346826e688a89b833804baf943a9a58b75a7357679f1"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "159",
+        "mask_sha256": "2314944356a377e779f2346826e688a89b833804baf943a9a58b75a7357679f1"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "160",
+        "mask_sha256": "730611f47c4ecb0ddae2dce245cf718204988257b1c4c62574f702679a970679"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "160",
+        "mask_sha256": "730611f47c4ecb0ddae2dce245cf718204988257b1c4c62574f702679a970679"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "161",
+        "mask_sha256": "91d3d6e8b163ca91a44529c472caa6a3617de08ea516640aedf2c56677fe7a54"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "161",
+        "mask_sha256": "91d3d6e8b163ca91a44529c472caa6a3617de08ea516640aedf2c56677fe7a54"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "162",
+        "mask_sha256": "e30bdf9aabd54c5b4132462033e5d155f3f0c6c4d5a7ea47be197ce9d977c3e8"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "162",
+        "mask_sha256": "e30bdf9aabd54c5b4132462033e5d155f3f0c6c4d5a7ea47be197ce9d977c3e8"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "163",
+        "mask_sha256": "92bb7ad7e6496b0d2f5a2a9f907a37b05b2ae575b4a81b66060cadccafb6ba79"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "163",
+        "mask_sha256": "92bb7ad7e6496b0d2f5a2a9f907a37b05b2ae575b4a81b66060cadccafb6ba79"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "164",
+        "mask_sha256": "ed96c783f53e8c012919d5c5aea33ea00900bfaf34e5877e9775661f537a1c1b"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "164",
+        "mask_sha256": "ed96c783f53e8c012919d5c5aea33ea00900bfaf34e5877e9775661f537a1c1b"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "165",
+        "mask_sha256": "9a94b59d00e388fcc3cc8de1b8215ca499a3a53ddb7266b55497c99906abd87e"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "165",
+        "mask_sha256": "9a94b59d00e388fcc3cc8de1b8215ca499a3a53ddb7266b55497c99906abd87e"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "166",
+        "mask_sha256": "5b09cce271f7b390308add0f942c6a17ba7e5cece8e2d6bf43d7d5245971e930"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "166",
+        "mask_sha256": "5b09cce271f7b390308add0f942c6a17ba7e5cece8e2d6bf43d7d5245971e930"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "167",
+        "mask_sha256": "ac1576894e013f6fa01f70c1a5f5b20238c996fdd17291c51e5facfa123e676d"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "167",
+        "mask_sha256": "ac1576894e013f6fa01f70c1a5f5b20238c996fdd17291c51e5facfa123e676d"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "168",
+        "mask_sha256": "91f88bebea0a6ffb6d3f72284d47f986902c45f81326983e63400d38a1079036"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "168",
+        "mask_sha256": "91f88bebea0a6ffb6d3f72284d47f986902c45f81326983e63400d38a1079036"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "169",
+        "mask_sha256": "c582b60a78a13d9eb25df9a858e8f02d410785807d416dcbecf8e32ba46ccf43"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "169",
+        "mask_sha256": "c582b60a78a13d9eb25df9a858e8f02d410785807d416dcbecf8e32ba46ccf43"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "170",
+        "mask_sha256": "7d6eaba78bd4c369722e20d19e966d950e9b11c7ed0ef87e07d27557e2ebc866"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "170",
+        "mask_sha256": "7d6eaba78bd4c369722e20d19e966d950e9b11c7ed0ef87e07d27557e2ebc866"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "171",
+        "mask_sha256": "4418092648c00c4ac605ebd411e19b46393a689bbf42825e4f473403e79a73d2"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "171",
+        "mask_sha256": "4418092648c00c4ac605ebd411e19b46393a689bbf42825e4f473403e79a73d2"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "172",
+        "mask_sha256": "0f2527a4f1b3c7d5126655fbc9ec92228dc171122fae7c063d249db08bddec0f"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "172",
+        "mask_sha256": "0f2527a4f1b3c7d5126655fbc9ec92228dc171122fae7c063d249db08bddec0f"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "173",
+        "mask_sha256": "29f98af5abf27b083b1c08d2ec0a459d50e363933cd9487d68d40e4d0f033c6d"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "173",
+        "mask_sha256": "29f98af5abf27b083b1c08d2ec0a459d50e363933cd9487d68d40e4d0f033c6d"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "174",
+        "mask_sha256": "6d4f5eb7d46ea2e89879f0fd9eb441370d45975aa30e8c9f62ed498555db0219"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "174",
+        "mask_sha256": "6d4f5eb7d46ea2e89879f0fd9eb441370d45975aa30e8c9f62ed498555db0219"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "175",
+        "mask_sha256": "494a456bd2a48ab8aa7b2e5fd16a2260699b8e88587fcb3b8d82ff98b670c446"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "175",
+        "mask_sha256": "494a456bd2a48ab8aa7b2e5fd16a2260699b8e88587fcb3b8d82ff98b670c446"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "176",
+        "mask_sha256": "673bfece5933d5b65e5443bb6064aae4e0d972251b4e4bc3d02d65baad1095cf"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "176",
+        "mask_sha256": "673bfece5933d5b65e5443bb6064aae4e0d972251b4e4bc3d02d65baad1095cf"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "177",
+        "mask_sha256": "8661f70f788770032ab2e83d12ee3aef8ecb9ff4123da9b2b956bf077d8d5314"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "177",
+        "mask_sha256": "8661f70f788770032ab2e83d12ee3aef8ecb9ff4123da9b2b956bf077d8d5314"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "178",
+        "mask_sha256": "0f3816f019670eae307a7b3a712d486c540d8c73452ee7a52ac730f81095eb39"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "178",
+        "mask_sha256": "0f3816f019670eae307a7b3a712d486c540d8c73452ee7a52ac730f81095eb39"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "179",
+        "mask_sha256": "305c7d96842d5e542b759521ec85ba0cf2200343e87da5c31ed6049a42f85721"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "179",
+        "mask_sha256": "305c7d96842d5e542b759521ec85ba0cf2200343e87da5c31ed6049a42f85721"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "180",
+        "mask_sha256": "234f9372fde434529fb3246705eb22df0efc7591c7dfff1d44270bc8546cdc3d"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "180",
+        "mask_sha256": "234f9372fde434529fb3246705eb22df0efc7591c7dfff1d44270bc8546cdc3d"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "181",
+        "mask_sha256": "417fc4fbf143adaa7752a4b840bca19fa9f92cc3f19a1afbc9091e1d7d916197"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "181",
+        "mask_sha256": "417fc4fbf143adaa7752a4b840bca19fa9f92cc3f19a1afbc9091e1d7d916197"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "182",
+        "mask_sha256": "00f1543deee25a6a04ce6e71900ade32e0990b813a384cf1e48a1bb6ee251d0a"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "182",
+        "mask_sha256": "00f1543deee25a6a04ce6e71900ade32e0990b813a384cf1e48a1bb6ee251d0a"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "183",
+        "mask_sha256": "aa34190f1b47d538e7696a50df90c24b0a542a437cee4d860bc16098ea000d2b"
+      },
+      {
+        "dataset": "CVC-300",
+        "stem": "198",
+        "mask_sha256": "ee0419470dd7bb624985e4cc4cee2a6669843446c742dc58bcf477d5d8406f61"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "183",
+        "mask_sha256": "aa34190f1b47d538e7696a50df90c24b0a542a437cee4d860bc16098ea000d2b"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "198",
+        "mask_sha256": "ee0419470dd7bb624985e4cc4cee2a6669843446c742dc58bcf477d5d8406f61"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "184",
+        "mask_sha256": "82f12ba5714dde9cffc9820993e50269485833388bf266f8a677b5c9add8ceef"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "184",
+        "mask_sha256": "82f12ba5714dde9cffc9820993e50269485833388bf266f8a677b5c9add8ceef"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "185",
+        "mask_sha256": "244b5eb942278135ae1570ce89794f48387dcd8dceb6b3274aaaf504b1caf71f"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "185",
+        "mask_sha256": "244b5eb942278135ae1570ce89794f48387dcd8dceb6b3274aaaf504b1caf71f"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "186",
+        "mask_sha256": "3423e30d4bdf3a11fb212a509cdc3a1e9118dbb7c90ba27f578b59f4098fa7a5"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "186",
+        "mask_sha256": "3423e30d4bdf3a11fb212a509cdc3a1e9118dbb7c90ba27f578b59f4098fa7a5"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "187",
+        "mask_sha256": "60622ec3d2a847ef134be4c8f77621d8be8b7e6bd04038c5c745ba3e9c48a5db"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "187",
+        "mask_sha256": "60622ec3d2a847ef134be4c8f77621d8be8b7e6bd04038c5c745ba3e9c48a5db"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "188",
+        "mask_sha256": "1644ea58917325e38f0ee6627a59e6d48fa102384af0e7d257d296efadff9470"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "188",
+        "mask_sha256": "1644ea58917325e38f0ee6627a59e6d48fa102384af0e7d257d296efadff9470"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "189",
+        "mask_sha256": "10f10222492c8517550cebda1bbdd04900f33105f58275857ab188a56698e2e0"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "189",
+        "mask_sha256": "10f10222492c8517550cebda1bbdd04900f33105f58275857ab188a56698e2e0"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "190",
+        "mask_sha256": "eed47d9afb4f6f50ab0df9f3c0381d54084291f5e154a8fd37af64b32fd26b88"
+      },
+      {
+        "dataset": "CVC-300",
+        "stem": "203",
+        "mask_sha256": "aa68859be9d56b337e6bd1f8a95fd2c3bc7dfebcd114541c04f59ada0f0b31b6"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "190",
+        "mask_sha256": "eed47d9afb4f6f50ab0df9f3c0381d54084291f5e154a8fd37af64b32fd26b88"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "203",
+        "mask_sha256": "aa68859be9d56b337e6bd1f8a95fd2c3bc7dfebcd114541c04f59ada0f0b31b6"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "191",
+        "mask_sha256": "703c628488b98555760d56163b03d04c4b666587bc0582fc5a7aa551a9344a80"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "191",
+        "mask_sha256": "703c628488b98555760d56163b03d04c4b666587bc0582fc5a7aa551a9344a80"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "192",
+        "mask_sha256": "105ca3827c95a3063996f25e012b4115183b9efc4aeec0f44dba546083f0904e"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "192",
+        "mask_sha256": "105ca3827c95a3063996f25e012b4115183b9efc4aeec0f44dba546083f0904e"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "193",
+        "mask_sha256": "3d3798b2d2f2e9929dac76d6b219a337036ef272dfacb7d90d8c7638b58db993"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "193",
+        "mask_sha256": "3d3798b2d2f2e9929dac76d6b219a337036ef272dfacb7d90d8c7638b58db993"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "194",
+        "mask_sha256": "87edc88792963ddaf962ebccc38083635ce38a379bebfb6b2932bebbd499c6f7"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "194",
+        "mask_sha256": "87edc88792963ddaf962ebccc38083635ce38a379bebfb6b2932bebbd499c6f7"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "195",
+        "mask_sha256": "cf58d7feb599687a618917b4d4cec3a5e5affe2a43ec34a0de36c3fda951e632"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "195",
+        "mask_sha256": "cf58d7feb599687a618917b4d4cec3a5e5affe2a43ec34a0de36c3fda951e632"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "196",
+        "mask_sha256": "f4ebba15d5a915fd2eb6e40ea736728bca0b5f0946300dda18a5fb00b4f844bc"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "196",
+        "mask_sha256": "f4ebba15d5a915fd2eb6e40ea736728bca0b5f0946300dda18a5fb00b4f844bc"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "197",
+        "mask_sha256": "a0a0346e5b0463552ef608a3d93d844528f6753e5063714294a2f29af2837e35"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "197",
+        "mask_sha256": "a0a0346e5b0463552ef608a3d93d844528f6753e5063714294a2f29af2837e35"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "199",
+        "mask_sha256": "8f2bf299f584b03c629b035d87326fcb534617eeb7de7ff4551671b4ce29f2c1"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "199",
+        "mask_sha256": "8f2bf299f584b03c629b035d87326fcb534617eeb7de7ff4551671b4ce29f2c1"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "200",
+        "mask_sha256": "e987a3e99ca0f35cec355c8fd95e8e05b447b0fd3ecac5535ed2ec67e5d54e1e"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "200",
+        "mask_sha256": "b524fffcfe38352dd9a7045f1027eb15b01ade6a2e0d88a92a46c76deebdb891"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "201",
+        "mask_sha256": "1f46fc98cfae5e771250e126011558c69d554b9f2e7a3485146ecd73ca61fad1"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "201",
+        "mask_sha256": "1f46fc98cfae5e771250e126011558c69d554b9f2e7a3485146ecd73ca61fad1"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "202",
+        "mask_sha256": "e984670659dd31ab65367cf32c9e8c35d09c4dbbfc1b7d4007a5a4958f739b59"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "202",
+        "mask_sha256": "e984670659dd31ab65367cf32c9e8c35d09c4dbbfc1b7d4007a5a4958f739b59"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "204",
+        "mask_sha256": "d8a9b882693f402e46225c0bb5ddc0b2388b52988f3380bd7aeca98adb44a1cc"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "204",
+        "mask_sha256": "d8a9b882693f402e46225c0bb5ddc0b2388b52988f3380bd7aeca98adb44a1cc"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "205",
+        "mask_sha256": "cc87b61b72c1227cfe4ee9b74d09ea3baafbde4312d4afa321087ed4b3ff253a"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "205",
+        "mask_sha256": "cc87b61b72c1227cfe4ee9b74d09ea3baafbde4312d4afa321087ed4b3ff253a"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "206",
+        "mask_sha256": "e9b101a279a4b2818d21a7a8635c8de46ed5a45149245f333852d1e6896f9eef"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "206",
+        "mask_sha256": "e9b101a279a4b2818d21a7a8635c8de46ed5a45149245f333852d1e6896f9eef"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "207",
+        "mask_sha256": "04369030b37f1a6f7d5da796a0cdde1d11414e2898f8ab13c1b924fb8ae2f7c1"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "207",
+        "mask_sha256": "04369030b37f1a6f7d5da796a0cdde1d11414e2898f8ab13c1b924fb8ae2f7c1"
+      }
+    ],
+    [
+      {
+        "dataset": "CVC-300",
+        "stem": "208",
+        "mask_sha256": "216a82f71c1e512d706c3ef7673febea28ce1b402210f79e4e10099105698fda"
+      },
+      {
+        "dataset": "CVC-ColonDB",
+        "stem": "208",
+        "mask_sha256": "216a82f71c1e512d706c3ef7673febea28ce1b402210f79e4e10099105698fda"
+      }
+    ]
+  ],
+  "train_test_duplicate_groups": [],
+  "limitation": "Exact decoded RGB equality only; no near-duplicate, patient/video identity, official-release provenance or completeness verification."
+}

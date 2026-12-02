@@ -1,0 +1,64 @@
+{
+  "variant": "C2",
+  "seed": 6018,
+  "checkpoint": "<original-local>/best_model.pth",
+  "checkpoint_sha256": "86bb8161074001202ce6d088bc109d9e17cb05f18cfb56f5d87795e9d1bca1dd",
+  "selection": "Same four existing report cases, purposeful selection, not representative",
+  "stage_order": [
+    "a5_PAA_d",
+    "a4_UACA4",
+    "a3_UACA3",
+    "a2_UACA2"
+  ],
+  "evaluation": "Model returns input-sized logits; interpolate to native mask size align_corners=False, sigmoid; threshold >0.5; GT >127; no per-image minmax",
+  "rows": [
+    {
+      "case": 1,
+      "dataset": "Kvasir",
+      "id": "cju5hi52odyf90817prvcwg45",
+      "metrics": {
+        "a5_PAA_d": 0.8460165590909328,
+        "a4_UACA4": 0.8652201625327121,
+        "a3_UACA3": 0.929575709228786,
+        "a2_UACA2": 0.9738729144480253
+      },
+      "final_dice_difference": 0.0
+    },
+    {
+      "case": 2,
+      "dataset": "CVC-ColonDB",
+      "id": "138",
+      "metrics": {
+        "a5_PAA_d": 0.31253301486113655,
+        "a4_UACA4": 0.34216704289087546,
+        "a3_UACA3": 0.4572628925544433,
+        "a2_UACA2": 0.5979170223671619
+      },
+      "final_dice_difference": 0.0
+    },
+    {
+      "case": 3,
+      "dataset": "ETIS-LaribPolypDB",
+      "id": "32",
+      "metrics": {
+        "a5_PAA_d": 0.3134578049492818,
+        "a4_UACA4": 0.2995379235707898,
+        "a3_UACA3": 0.24171825375545922,
+        "a2_UACA2": 0.4131150716782128
+      },
+      "final_dice_difference": 0.0
+    },
+    {
+      "case": 4,
+      "dataset": "ETIS-LaribPolypDB",
+      "id": "128",
+      "metrics": {
+        "a5_PAA_d": 0.7834091517271425,
+        "a4_UACA4": 0.6610526315808759,
+        "a3_UACA3": 0.8698775091395506,
+        "a2_UACA2": 0.7734893554266509
+      },
+      "final_dice_difference": 0.0
+    }
+  ]
+}
