@@ -1,0 +1,90 @@
+
+import os
+os.environ['CUBLAS_WORKSPACE_CONFIG']=':4096:8'
+import sys,json,hashlib,time
+from pathlib import Path
+import numpy as np
+from PIL import Image
+import torch
+from torch.nn import functional as F
+R=Path(r'<ORIGINAL_WORKSPACE>\outputs')
+O=Path(__file__).resolve().parent
+sys.path.insert(0,str(R/'location_experiment'))
+from baseline_lib.model import Baseline
+from train_abc import PilotDataset
+load=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+records=[dict(r,id=r['stem']) for r in load(R/'budget60_comparison/test_manifest_reference.json') if r['dataset']=='ETIS-LaribPolypDB']
+assert len(records)==196
+runs=[r for r in load(R/'budget60_comparison/summary.json')['runs'] if r['variant']=='A']+[r for r in load(R/'location_experiment/verification/completed_training_summary.json')['runs'] if r['variant']=='C2']
+torch.set_num_threads(4);torch.use_deterministic_algorithms(True)
+torch.backends.cudnn.benchmark=False;torch.backends.cudnn.deterministic=True;torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+truths={}; geometry=[]
+common=O/'images_and_labels';common.mkdir(exist_ok=True)
+for r in records:
+ k=r['id'];rgb=Image.open(r['image']).convert('RGB'); gt=Image.open(r['mask']).convert('L');assert rgb.size==gt.size
+ truth=np.array(gt)>127;truths[k]=truth
+ rgb.save(common/(k+'_image.png'));Image.fromarray(truth.astype('uint8')*255).save(common/(k+'_truth.png'))
+ small=np.array(Image.fromarray(truth.astype('uint8')*255).resize((352,352),Image.Resampling.NEAREST))>127
+ back=np.array(Image.fromarray(small.astype('uint8')*255).resize(rgb.size,Image.Resampling.NEAREST))>127
+ geometry.append({'id':k,'native_size':list(rgb.size),'gt_pixels':int(truth.sum()),'area_fraction':float(truth.mean()),'pixels_352':int(small.sum()),'pixels_44_area_equivalent':float(truth.mean()*44*44),'mask_resize_roundtrip_dice':float((2*(truth&back).sum()+1e-7)/(truth.sum()+back.sum()+1e-7))})
+(O/'ETIS_geometry.json').write_text(json.dumps(geometry,indent=2),encoding='utf-8')
+ds=PilotDataset(records);allrows=[];checks=[]
+for run in runs:
+ variant,seed=run['variant'],run['seed'];tag=f'{variant}_seed{seed}';folder=O/tag
+ if (folder/'metrics.json').exists():
+  saved=load(folder/'metrics.json');assert len(saved)==196
+  allrows+=saved;checks.append(load(folder/'verification.json'));print('REUSE',tag,flush=True);continue
+ folder.mkdir(exist_ok=True);ck=Path(run['path'])/'best_model.pth'
+ priorfolder=R/('test_evaluation_60' if variant=='A' else 'test_evaluation_location_20261111_094206')
+ prior={r['id']:r for r in load(priorfolder/(tag+'_per_image.json')) if r['dataset']=='ETIS-LaribPolypDB'}
+ model=Baseline(variant).cuda().eval();model.load_state_dict(torch.load(ck,map_location='cpu',weights_only=True),strict=True)
+ rows=[];starttime=time.time()
+ with torch.inference_mode():
+  for start in range(0,len(records),2):
+   xx=torch.stack([ds[i][0] for i in range(start,min(start+2,len(records)))]).cuda()
+   with torch.autocast('cuda',dtype=torch.bfloat16):logits=model(xx)[0]
+   for j,i in enumerate(range(start,min(start+2,len(records)))):
+    r=records[i];k=r['id'];truth=truths[k]
+    prob=F.interpolate(logits[j:j+1].float(),size=truth.shape,mode='bilinear',align_corners=False).sigmoid()[0,0].cpu().numpy()
+    assert np.isfinite(prob).all()
+    pred=prob>.5;tp=int((pred&truth).sum());fp=int((pred&~truth).sum());fn=int((~pred&truth).sum())
+    pcount=tp+fp;gcount=tp+fn;recall=tp/gcount;precision=tp/pcount if pcount else None
+    dice=(2*tp+1e-7)/(pcount+gcount+1e-7)
+    if pcount==0:cat='empty'
+    elif recall<=.1 and precision<=.1:cat='low_recall_and_precision'
+    elif recall<=.1:cat='low_recall'
+    elif precision<=.1:cat='low_precision'
+    else:cat='other'
+    row={'variant':variant,'seed':seed,'id':k,'dice':dice,'prior_dice':prior[k]['dice'],'dice_difference':dice-prior[k]['dice'],'tp':tp,'fp':fp,'fn':fn,'precision':precision,'recall':recall,'gt_pixels':gcount,'pred_pixels':pcount,'pred_to_gt_area':pcount/gcount,'empty':pcount==0,'category':cat,'area_fraction':float(truth.mean()),'gt_probability_mean':float(prob[truth].mean()),'gt_probability_p90':float(np.quantile(prob[truth],.9)),'gt_probability_max':float(prob[truth].max()),'image_probability_max':float(prob.max())}
+    rows.append(row)
+    Image.fromarray(pred.astype('uint8')*255).save(folder/(k+'_mask.png'))
+    # Fixed [0,1] mapping, 16-bit PNG. Metrics above use float32, not saved quantization.
+    Image.fromarray(np.round(prob*65535).astype('uint16')).save(folder/(k+'_probability16.png'))
+   if (start+2)%40==0 or start+2==len(records):print(tag,start+2,'/',len(records),'elapsed',round(time.time()-starttime,1),flush=True)
+ maxdiff=max(abs(r['dice_difference']) for r in rows)
+ verification={'variant':variant,'seed':seed,'checkpoint':str(ck),'checkpoint_sha256':hashlib.sha256(ck.read_bytes()).hexdigest(),'best_epoch':run['best_epoch'],'max_dice_difference':maxdiff,'matches_prior_within_1e_5':maxdiff<1e-5,'count':len(rows),'elapsed_seconds':time.time()-starttime}
+ (folder/'metrics.json').write_text(json.dumps(rows,indent=2),encoding='utf-8')
+ (folder/'verification.json').write_text(json.dumps(verification,indent=2),encoding='utf-8')
+ checks.append(verification);allrows+=rows
+ print('DONE',tag,'maxdiff',maxdiff,'empty',sum(r['empty'] for r in rows),flush=True)
+ del model;torch.cuda.empty_cache()
+(O/'all_metrics.json').write_text(json.dumps(allrows,indent=2),encoding='utf-8')
+(O/'verification.json').write_text(json.dumps(checks,indent=2),encoding='utf-8')
+# Read saved formal split, not mutable current pilot split.
+splitrun=Path(runs[3]['path'])
+datasets={}
+for split in ['train','val']:
+ rr=load(splitrun/f'pilot_{split}.json');res=[]
+ expected=1160 if split=='train' else 290;assert len(rr)==expected
+ for r in rr:
+  gt=Image.open(r['mask']).convert('L');truth=np.array(gt)>127
+  with Image.open(r['image']) as im:assert im.size==gt.size
+  sm=np.array(Image.fromarray(truth.astype('uint8')*255).resize((352,352),Image.Resampling.NEAREST))>127
+  res.append({'id':r['id'],'area_fraction':float(truth.mean()),'gt_pixels':int(truth.sum()),'pixels_352':int(sm.sum()),'native_size':list(gt.size)})
+ datasets[split]=res
+datasets['ETIS']=geometry
+(O/'dataset_geometry.json').write_text(json.dumps(datasets,indent=2),encoding='utf-8')
+protocol={'scope':'A/C2, three seeds, ETIS196, existing validation-selected checkpoints, no training','input':'PilotDataset 352 bilinear RGB, ImageNet normalization; paired nearest masks','inference':'eval mode, BF16, batch2, deterministic; native-size logits align_corners=False then sigmoid >0.5','saved_probability':'uint16 PNG=round(probability*65535), fixed scale; all metrics computed from float32 before quantization','diagnostic_thresholds':'Dice<=0.1 near-zero overlap; recall<=0.1 severe foreground miss; precision<=0.1 severe false-positive proportion; these are exploratory thresholds, not clinical detection rates','empty_precision':'null, not arbitrarily assigned 0 or 1','split_source':str(splitrun),'alignment_limits':'size equality and paired resize checked; semantic label correctness requires visual assessment; no automated check can certify all annotations'}
+(O/'protocol.json').write_text(json.dumps(protocol,indent=2),encoding='utf-8')
+print('ALL_COMPLETE',len(allrows),flush=True)
+

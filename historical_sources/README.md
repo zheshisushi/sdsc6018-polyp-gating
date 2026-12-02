@@ -1,0 +1,1 @@
+Historical sources supporting earlier analyses. These .py.txt files preserve analysis logic, with original local roots anonymized. They are reference material, not portable entrypoints. Use the documented root-level entrypoints. Original file hashes are recorded in INDEX.json.

@@ -1,0 +1,67 @@
+import pathlib,json,hashlib,zipfile,io,collections
+import numpy as np
+from PIL import Image
+p=pathlib.Path(r'<ORIGINAL_PROJECT>\训练数据来源核实_20261118')
+root=pathlib.Path(r'<ORIGINAL_REFERENCE>\data')
+rows=[]
+official=p/'official_kvasir-seg.zip'
+z=zipfile.ZipFile(official) if zipfile.is_zipfile(official) else None
+refs={pathlib.PurePosixPath(n).stem:n for n in z.namelist() if '/images/' in n and not n.endswith('/')} if z else {}
+for f in (root/'TrainDataset/images').iterdir():
+ ds='CVC-ClinicDB' if f.stem.isdigit() else 'Kvasir-SEG'
+ source='';ref=None
+ if ds=='Kvasir-SEG' and f.stem in refs:ref=io.BytesIO(z.read(refs[f.stem]));source='official Kvasir-SEG'
+ else:
+  q=p/'mirror_images'/(f.stem+('.png' if ds=='CVC-ClinicDB' else '.jpg'))
+  if q.exists():ref=q;source='public PolyDataset mirror'
+ status='not downloaded'
+ if ref:
+  try:status='exact RGB match' if np.array_equal(np.array(Image.open(ref).convert('RGB')),np.array(Image.open(f).convert('RGB'))) else 'different RGB'
+  except Exception:status='reference unreadable'
+ rows.append({'id':f.stem,'dataset':ds,'reference':source,'status':status})
+counts=collections.Counter((r['dataset'],r['status']) for r in rows)
+counts_text='\n'.join(f'- {k[0]} / {k[1]}: {v}' for k,v in counts.items())
+splits={}
+for n in ['train','val']:
+ f=pathlib.Path(r'<ORIGINAL_PROJECT>\experiment_data')/('pilot_'+n+'.json');d=json.loads(f.read_text(encoding='utf-8-sig'))
+ splits[n]={'count':len(d),'Kvasir-SEG':sum(not str(x['id']).isdigit() for x in d),'CVC-ClinicDB':sum(str(x['id']).isdigit() for x in d),'sha256':hashlib.sha256(f.read_bytes()).hexdigest()}
+trainids={f.stem for f in (root/'TrainDataset/images').iterdir()}
+testids={ds:{f.stem for f in (root/'TestDataset'/ds/'images').iterdir()} for ds in ['Kvasir','CVC-ClinicDB']}
+summary={'split_counts':splits,'official_kvasir_complete':z is not None,'pixel_counts':[{ 'dataset':k[0],'status':k[1],'count':v} for k,v in counts.items()],'train_pool_test_id_overlap':{ds:len(ids&trainids) for ds,ids in testids.items()},'limitations':'Source attribution supported by dataset-specific IDs and RGB comparison. Incomplete ClinicDB reference downloads are not full pixel verification. No claim of patient independence. Annotation provenance is not established by RGB comparison.'}
+(p/'逐图像素核对.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding='utf-8')
+(p/'核实汇总.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
+(p/'训练数据来源核实.md').write_text('''# 训练数据来源核实
+
+结论：本地训练池可归属为Kvasir-SEG 900张与CVC-ClinicDB 550张。实际参数训练使用720张Kvasir-SEG和440张ClinicDB，验证使用180张与110张。
+
+|来源|训练池|实际训练|验证|
+|---|---:|---:|---:|
+|Kvasir-SEG|900|720|180|
+|CVC-ClinicDB|550|440|110|
+|合计|1450|1160|290|
+
+## 证据
+
+1. 正式C2训练配置记录的训练/验证清单SHA256与当前pilot_train.json、pilot_val.json完全一致。
+2. 900个Kvasir编号、550个ClinicDB编号全部存在于公开PolyDataset对应数据集目录。ClinicDB训练池550个编号与本地测试62个编号不重叠，合计覆盖1–612。
+3. 对已获取参考图片解码为RGB后逐像素比较，结果如下。文件编码不同不代表图像内容不同。
+
+'''+counts_text+'''
+
+## 证据边界
+
+公开镜像是第三方参考。仅已成功下载的图片具有像素核对结果；其余依据编号及集合构成归属。未由此确认患者/视频独立性，也未把RGB一致解释为标注一致。没有重新训练或更换检查点。
+
+## 来源
+
+- 官方Kvasir-SEG参考包：https://datasets.simula.no/downloads/kvasir-seg.zip
+- 公开镜像：https://github.com/Wangxlhaha/PolyDataset
+- 本地：原项目data/TrainDataset、experiment_data/pilot_train.json与pilot_val.json、正式C2训练config.json。
+
+## PPT可用表述
+
+训练与验证数据来自Kvasir-SEG和CVC-ClinicDB的1450张混合训练池，固定划分为1160张训练及290张验证。三个随机种子共享同一划分。
+
+同来源测试表现较好与训练分布有关是合理解释，但该来源核实不能证明其他集合低分的唯一原因。
+''',encoding='utf-8')
+print(json.dumps(summary,ensure_ascii=False))

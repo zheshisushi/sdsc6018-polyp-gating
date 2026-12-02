@@ -1,0 +1,62 @@
+import os
+os.environ['CUBLAS_WORKSPACE_CONFIG']=':4096:8'
+import sys,json,hashlib
+from pathlib import Path
+import numpy as np
+from PIL import Image,ImageDraw,ImageFont,ImageOps
+import torch
+from torch.nn import functional as F
+R=Path('<ORIGINAL_WORKSPACE>/outputs');O=Path(__file__).resolve().parent
+sys.path.insert(0,str(R/'location_experiment'))
+from baseline_lib.model import Baseline
+from train_abc import PilotDataset
+load=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+sel=load(R/'report_ready_20261111/case_selection.json')['cases'];manifest={(r['dataset'],r['stem']):r for r in load(R/'budget60_comparison/test_manifest_reference.json')}
+records=[dict(manifest[tuple(c['key'])],id=c['key'][1]) for c in sel]
+run=next(r for r in load(R/'location_experiment/verification/completed_training_summary.json')['runs'] if r['variant']=='C2' and r['seed']==6018)
+ck=Path(run['path'])/'best_model.pth'
+prior={(r['dataset'],r['id']):r for r in load(R/'test_evaluation_location_20261111_094206/C2_seed6018_per_image.json')}
+torch.set_num_threads(4);torch.use_deterministic_algorithms(True);torch.backends.cudnn.benchmark=False;torch.backends.cudnn.deterministic=True;torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+model=Baseline('C2').cuda().eval();model.load_state_dict(torch.load(ck,map_location='cpu',weights_only=True),strict=True);ds=PilotDataset(records);rows=[]
+stages=[('a5_PAA_d',3),('a4_UACA4',2),('a3_UACA3',1),('a2_UACA2',0)]
+with torch.inference_mode():
+ for start in [0,2]:
+  x=torch.stack([ds[i][0] for i in range(start,start+2)]).cuda()
+  with torch.autocast('cuda',dtype=torch.bfloat16):outputs=model(x)
+  for j,i in enumerate(range(start,start+2)):
+   r=records[i];folder=O/f'case_{i+1}';folder.mkdir()
+   with Image.open(r['image']) as im:im.convert('RGB').save(folder/'image.png')
+   with Image.open(r['mask']) as im:truth=np.array(im.convert('L'))>127
+   Image.fromarray(truth.astype('uint8')*255).save(folder/'truth.png')
+   result=dict(case=i+1,dataset=r['dataset'],id=r['id'],metrics={})
+   for name,index in stages:
+    prob=F.interpolate(outputs[index][j:j+1].float(),size=truth.shape,mode='bilinear',align_corners=False).sigmoid()[0,0].cpu().numpy();assert np.isfinite(prob).all()
+    pred=prob>.5;dice=float((2*(pred&truth).sum()+1e-7)/(pred.sum()+truth.sum()+1e-7));result['metrics'][name]=dice
+    Image.fromarray(pred.astype('uint8')*255).save(folder/(name+'_mask.png'))
+    Image.fromarray(np.round(prob*255).astype('uint8')).save(folder/(name+'_probability.png'));np.save(folder/(name+'_probability.npy'),prob)
+   diff=abs(result['metrics']['a2_UACA2']-prior[r['dataset'],r['id']]['dice']);assert diff<1e-5,diff;result['final_dice_difference']=diff;rows.append(result)
+font=lambda n:ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',n)
+for mode in ['mask','probability']:
+ canvas=Image.new('RGB',(2160,1440),'white');d=ImageDraw.Draw(canvas)
+ d.text((30,20),'C2四阶段预测  /  '+('二值掩膜' if mode=='mask' else '概率灰度图'),font=font(38),fill='#203440')
+ d.text((30,80),'seed 6018 · 验证Dice选出的检查点 · 同一行是同一张图 · 从左到右观察预测变化',font=font(23),fill='#536573')
+ labels=['原图','真实标注','PAA-d 初始 a5','UACA4 后 a4','UACA3 后 a3','UACA2 最终 a2']
+ for col,label in enumerate(labels):d.text((col*360+180,145),label,font=font(25),fill='#203440',anchor='mm')
+ for i,r in enumerate(rows):
+  y=185+i*290;folder=O/f'case_{i+1}'
+  files=['image.png','truth.png']+[name+'_'+mode+'.png' for name,_ in stages]
+  for col,file in enumerate(files):
+   tile=ImageOps.contain(Image.open(folder/file).convert('RGB'),(340,220),Image.Resampling.BILINEAR if col==0 or mode=='probability' and col>1 else Image.Resampling.NEAREST)
+   canvas.paste(tile,(col*360+(360-tile.width)//2,y+(220-tile.height)//2))
+   label=(r['dataset'].replace('CVC-','').replace('-LaribPolypDB','')+' / 案例'+str(i+1)) if col==0 else ('参考答案' if col==1 else 'Dice '+format(r['metrics'][stages[col-2][0]],'.3f'))
+   d.text((col*360+180,y+243),label,font=font(23),fill='#203440',anchor='mm')
+ d.text((30,1360),'概率图采用统一0–1亮度范围：黑=0，白=1，未做逐图拉伸；Dice均按概率>0.5计算。',font=font(24),fill='#536573')
+ d.text((30,1400),'四个案例为目的性选取；阶段细化不保证每张图的Dice逐级提高。',font=font(22),fill='#536573')
+ canvas.save(O/('四阶段_'+mode+'.png'),dpi=(220,220))
+protocol=dict(variant='C2',seed=6018,checkpoint=str(ck),checkpoint_sha256=hashlib.sha256(ck.read_bytes()).hexdigest(),selection='Same four existing report cases, purposeful selection, not representative',stage_order=[s[0] for s in stages],evaluation='Model returns input-sized logits; interpolate to native mask size align_corners=False, sigmoid; threshold >0.5; GT >127; no per-image minmax',rows=rows)
+(O/'stage_metrics.json').write_text(json.dumps(protocol,indent=2),encoding='utf-8')
+html='<!doctype html><meta charset="utf-8"><title>C2四阶段预测</title><style>body{max-width:1550px;margin:35px auto;padding:20px;font:20px/1.8 Microsoft YaHei}img{width:100%}td,th{padding:10px;border:1px solid #ccc}table{border-collapse:collapse}</style><h1>C2各阶段预测</h1><p>每行一张图片，从左到右：原图、标注、PAA-d初始预测、UACA4、UACA3、UACA2最终预测。不是内部的32或1024个特征通道。</p><h2>二值掩膜</h2><img src="四阶段_mask.png"><h2>概率灰度图</h2><p>亮度统一映射概率0到1，越亮表示越倾向前景。灰色表示中间概率，不进行原项目debug的逐图亮度归一化。</p><img src="四阶段_probability.png"><h2>怎么读</h2><p>先看最左原图和标注，再横着比较四个阶段哪里多分、漏分。分数下降也是真实结果，不能假定后一级一定更准确。四张案例均来自之前报告，使用固定C2 seed6018最佳验证检查点；没有重新训练。</p><table><tr><th>案例</th><th>数据集与ID</th><th>a5</th><th>a4</th><th>a3</th><th>a2</th></tr>'
+for r in rows:html+='<tr><td>'+str(r['case'])+'</td><td>'+r['dataset']+' / '+r['id']+'</td>'+''.join('<td>'+format(r['metrics'][n],'.4f')+'</td>' for n,_ in stages)+'</tr>'
+html+='</table><p>case_1至case_4内保存原图、标注、各阶段掩膜、概率灰度图和原始概率数组。stage_metrics.json记录分数、检查点哈希和评价协议。</p>'
+(O/'打开查看四阶段预测.html').write_text(html,encoding='utf-8')
+print(json.dumps(rows,ensure_ascii=True,indent=2),flush=True)

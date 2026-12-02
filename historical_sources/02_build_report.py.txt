@@ -1,0 +1,143 @@
+
+from pathlib import Path
+import json,html,base64,zipfile
+from collections import Counter
+import numpy as np
+from PIL import Image,ImageDraw,ImageFont,ImageOps
+O=Path(__file__).resolve().parent
+load=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+rows=load(O/'all_metrics.json');datasets=load(O/'dataset_geometry.json');checks=load(O/'verification.json')
+assert len(rows)==1176 and all(r['matches_prior_within_1e_5'] for r in checks)
+seeds=[6018,6019,6020];ids=sorted([r['id'] for r in datasets['ETIS']],key=int)
+idx={(r['variant'],r['seed'],r['id']):r for r in rows}
+geo={r['id']:r for r in datasets['ETIS']}
+cats=['empty','low_recall_and_precision','low_recall','low_precision','other']
+catnames={'empty':'空预测','low_recall_and_precision':'召回与精确率均≤10%','low_recall':'召回≤10%、精确率>10%','low_precision':'精确率≤10%、召回>10%','other':'其他'}
+runstats=[]
+for m in ['A','C2']:
+ for seed in seeds:
+  rr=[idx[m,seed,k] for k in ids];nr=[r for r in rr if r['dice']<=.1]
+  runstats.append({'model':m,'seed':seed,'mean_dice':float(np.mean([r['dice'] for r in rr])),'empty':sum(r['empty'] for r in rr),'recall_at_most_01':sum(r['recall']<=.1 for r in rr),'zero_tp':sum(r['tp']==0 for r in rr),'near_n':len(nr),'near_categories':dict(Counter(r['category'] for r in nr)),'mean_recall':float(np.mean([r['recall'] for r in rr])),'nonempty_mean_precision':float(np.mean([r['precision'] for r in rr if r['precision'] is not None]))})
+c2=[idx['C2',s,k] for s in seeds for k in ids];near=[r for r in c2 if r['dice']<=.1]
+consistent_near=[k for k in ids if all(idx['C2',s,k]['dice']<=.1 for s in seeds)]
+consistent_empty=[k for k in ids if all(idx['C2',s,k]['empty'] for s in seeds)]
+consistent_miss=[k for k in ids if all(idx['C2',s,k]['recall']<=.1 for s in seeds)]
+distribution={}
+for name,rr in datasets.items():
+ a=np.array([r['area_fraction'] for r in rr]);n=np.array([r['pixels_352'] for r in rr])
+ distribution[name]={'n':len(rr),'le1_count':int((a<=.01).sum()),'le1_rate':float((a<=.01).mean()),'le5_count':int((a<=.05).sum()),'le5_rate':float((a<=.05).mean()),'min_pixels352':int(n.min()),'median_pixels352':float(np.median(n)),'vanished':int((n==0).sum()),'groups':[int((a<=.01).sum()),int(((a>.01)&(a<=.05)).sum()),int(((a>.05)&(a<=.2)).sum()),int((a>.2).sum())]}
+summary={'run_stats':runstats,'data_distribution':distribution,'c2_near_588':{'n':len(near),'empty':sum(r['empty'] for r in near),'recall_le01':sum(r['recall']<=.1 for r in near),'categories':dict(Counter(r['category'] for r in near))},'c2_all_seeds_empty_ids':consistent_empty,'c2_all_seeds_recall_le01_ids':consistent_miss,'c2_all_seeds_dice_le01_ids':consistent_near,'resize_roundtrip_min':min(r['mask_resize_roundtrip_dice'] for r in datasets['ETIS']),'resize_roundtrip_median':float(np.median([r['mask_resize_roundtrip_dice'] for r in datasets['ETIS']])),'verification_max_dice_difference':max(r['max_dice_difference'] for r in checks)}
+(O/'diagnostic_summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
+font=r'C:\Windows\Fonts\msyh.ttc'
+def txt(d,pos,s,n=24,color='#243746'):d.multiline_text(pos,s,font=ImageFont.truetype(font,n),fill=color,spacing=6)
+# Source and target population comparison.
+im=Image.new('RGB',(1500,850),'white');d=ImageDraw.Draw(im)
+txt(d,(40,20),'训练数据与 ETIS：小目标比例差异明显',38)
+txt(d,(40,85),'面积占比≤1%的样本比例；面积来自原生标注，不是临床尺寸',25)
+x0,y0,x1,y1=130,680,1410,180
+for v in range(0,41,10):
+ y=y0-v/40*(y0-y1);d.line((x0,y,x1,y),fill='#dde5eb',width=2);txt(d,(55,y-15),f'{v}%',23)
+for i,name in enumerate(['train','val','ETIS']):
+ g=distribution[name];x=300+i*420;rate=g['le1_rate']*100;y=y0-rate/40*(y0-y1)
+ d.rectangle((x-70,y,x+70,y0),fill=['#738ba3','#9eb0bf','#d17a42'][i]);txt(d,(x-70,y-75),f'{rate:.2f}%\n{g["le1_count"]}/{g["n"]}',26)
+ txt(d,(x-65,710),{'train':'训练集','val':'验证集','ETIS':'ETIS'}[name],27)
+txt(d,(40,790),'支持目标尺寸分布差异；不能单凭比例差异证明因果，其他外观差异与训练设置仍可能影响结果。',23)
+im.save(O/'图1_目标面积分布差异.png')
+# Fixed seed diagnostic illustrations, selecting failure mechanisms and successful small.
+small_empty=min([idx['C2',6018,k] for k in ids if idx['C2',6018,k]['empty'] and geo[k]['area_fraction']<=.01],key=lambda r:r['area_fraction'])['id']
+small_good=max([k for k in ids if geo[k]['area_fraction']<=.01],key=lambda k:np.mean([idx['C2',s,k]['dice'] for s in seeds]))
+selection=[('小目标空预测',small_empty),('较大目标也失败','14'),('预测区域错位','13'),('只分出极少部分','48'),('严重误检','90'),('此前0.413案例','32'),('此前小目标案例','128'),('小目标成功对照',small_good)]
+(O/'case_selection.json').write_text(json.dumps({'seed':6018,'method':'Purposeful diagnostic examples. Small empty=min area among empty small cases; small successful=max across-seed mean within <=1%; remaining IDs illustrate specific failures. Not random or representative.','cases':selection},ensure_ascii=False,indent=2),encoding='utf-8')
+W=1920;rh=278;im=Image.new('RGB',(W,165+rh*len(selection)+100),'white');d=ImageDraw.Draw(im)
+txt(d,(25,15),'ETIS 失败诊断：原图、标注与真实预测',37)
+txt(d,(25,70),'固定 seed 6018，原验证最佳检查点；目的性选取，不能代替全部196条目的统计。',24)
+labels=['原图','标注','A预测','C2预测','C2概率（固定0—1）','叠加：标注绿 / 预测红']
+for j,label in enumerate(labels):txt(d,(j*320+12,115),label,23)
+for ri,(reason,k) in enumerate(selection):
+ top=165+ri*rh
+ rgb=Image.open(O/'images_and_labels'/f'{k}_image.png').convert('RGB')
+ gt=Image.open(O/'images_and_labels'/f'{k}_truth.png').convert('L')
+ ap=Image.open(O/'A_seed6018'/f'{k}_mask.png').convert('L')
+ cp=Image.open(O/'C2_seed6018'/f'{k}_mask.png').convert('L')
+ prob=np.array(Image.open(O/'C2_seed6018'/f'{k}_probability16.png'),dtype=np.float32)/65535
+ rgbarr=np.array(rgb);g=np.array(gt)>127;p=np.array(cp)>127
+ overlay=rgbarr.astype(float)
+ color=np.zeros_like(overlay);color[g]=[0,220,40];color[p]=[240,30,30];color[g&p]=[245,220,0]
+ hit=g|p;overlay[hit]=.45*overlay[hit]+.55*color[hit]
+ imgs=[rgb,gt,ap,cp,Image.fromarray(np.round(prob*255).astype('uint8')),Image.fromarray(overlay.astype('uint8'))]
+ for j,pic in enumerate(imgs):
+  pic=ImageOps.contain(pic.convert('RGB'),(300,195),Image.Resampling.BILINEAR if j in [0,4,5] else Image.Resampling.NEAREST)
+  im.paste(pic,(j*320+(320-pic.width)//2,top+(195-pic.height)//2))
+ a=idx['A',6018,k];c=idx['C2',6018,k]
+ txt(d,(10,top+202),f'ID {k}｜{reason}\n面积 {geo[k]["area_fraction"]*100:.2f}%',19)
+ txt(d,(650,top+202),f'Dice {a["dice"]:.3f}',23)
+ txt(d,(970,top+202),f'Dice {c["dice"]:.3f}\n召回 {c["recall"]*100:.1f}%',22)
+ precision='不定义（空预测）' if c['precision'] is None else f'{c["precision"]*100:.1f}%'
+ txt(d,(1290,top+202),'精确率 '+precision,19)
+ txt(d,(1610,top+202),f'预测/标注面积\n{c["pred_to_gt_area"]:.4f}倍',21)
+ d.line((10,top+rh-7,W-10,top+rh-7),fill='#dce3e9',width=2)
+txt(d,(25,165+rh*len(selection)+20),'黄：预测与标注重合；绿：漏分；红：误检。概率图不做逐图亮度拉伸。',25)
+im.save(O/'图2_典型错误与对照.png')
+
+def tb(headers,data):
+ return '<table><tr>'+''.join('<th>'+html.escape(str(x))+'</th>' for x in headers)+'</tr>'+''.join('<tr>'+''.join('<td>'+html.escape(str(x))+'</td>' for x in row)+'</tr>' for row in data)+'</table>'
+def p(t):return '<p>'+html.escape(t)+'</p>'
+def emb(fn):return '<img src="data:image/png;base64,'+base64.b64encode((O/fn).read_bytes()).decode()+'">'
+nrec=summary['c2_near_588']['recall_le01'];nne=summary['c2_near_588']['n']
+body='<h1>ETIS 为什么低分：从已有预测定位错误</h1>'+p('2026-11-17｜A、C2各三个种子，全部196个ETIS测试条目，共1176次推理。沿用验证Dice选出的60轮检查点。没有训练、没有改阈值、没有换检查点。所有1176个Dice与原测试记录完全一致（最大差值0）。')
+body+='<h2>一、现在可以确认什么</h2>'
+body+=p(f'低分主要涉及严重漏分，而不仅是边界不够平滑。C2的三次运行中，Dice≤0.1共{nne}个“图片×运行”记录，其中{nrec}个前景召回率≤10%，占{nrec/nne*100:.1f}%；其中135个为空预测。这里只是588次图片运行中的计数，不是209张独立图片。')
+body+=p(f'按独立测试编号汇总：C2有{len(consistent_empty)}个条目三次均为空预测；{len(consistent_miss)}个条目三次召回均≤10%。这两个统计与“三次Dice均≤0.1的46个条目”不同，不能互换。')
+body+=tb(['模型/种子','空预测/196','召回≤10%/196','完全不重合TP=0','Dice≤0.1/196'],[[r['model']+'/'+str(r['seed']),r['empty'],r['recall_at_most_01'],r['zero_tp'],r['near_n']] for r in runstats])
+body+=p('空预测：超过0.5的像素数为0。召回率=找对的息肉像素/全部真实息肉像素；精确率=找对的息肉像素/全部预测息肉像素。空预测的精确率不定义，保存为null。像素召回不是临床病灶检出率。')
+body+='<h2>二、近零分不全是同一种错误</h2>'
+body+=tb(['C2种子','空预测','召回/精确率均≤10%','仅召回≤10%','仅精确率≤10%','近零总计'],[[r['seed']]+[r['near_categories'].get(k,0) for k in cats[:4]]+[r['near_n']] for r in runstats if r['model']=='C2'])
+body+=p('这张表只分解Dice≤0.1的样本。类别互斥：先分空预测，再分其余四类；阈值10%是诊断用的探索性定义。低召回且低精确率表示漏分与误检同时存在，不自动证明反光或褶皱是原因。')
+body+='<h2>三、最明确的数据线索：小目标覆盖差异</h2>'
+body+=tb(['集合','数量','面积≤1%','比例','面积≤5%','缩放后最少像素'],[[{'train':'训练','val':'验证','ETIS':'ETIS'}[k],v['n'],v['le1_count'],f'{v["le1_rate"]*100:.2f}%',v['le5_count'],v['min_pixels352']] for k,v in distribution.items()])
+body+=emb('图1_目标面积分布差异.png')
+body+=p('训练集只有11/1160张的标注面积≤1%，ETIS却有62/196。验证集也只有4/290张，因此高验证Dice不能充分代表极小目标表现。面积≤5%的比例也从训练集约26.5%增加到ETIS约71.9%。这些统计证明了尺寸分布差异，但不证明它单独造成全部失败。')
+body+=p('训练集与验证集读取自正式C2运行保存的pilot_train.json、pilot_val.json，数量核对为1160和290；没有误用早期的小规模pilot。小目标指二维标注面积占比，不是临床直径。')
+body+='<h2>四、缩放是否把目标直接缩没了？没有</h2>'
+body+=p(f'196个ETIS标注缩放到352×352后均非空，最少仍有128个前景像素。将标注用最近邻缩到352再还原，Dice最低{summary["resize_roundtrip_min"]:.3f}、中位数{summary["resize_roundtrip_median"]:.3f}。这不支持“标注缩没了，所以整体Dice低”的解释。')
+body+=p('但该检查只测标注栅格变化，不测RGB纹理、对比度和内部特征损失。图像缩放仍可能损伤视觉细节，需分辨率对照验证。面积1%的目标在44×44特征网格上等价约19个格子的面积，只是尺度直觉，不是模型实际只保留19个激活点。')
+body+=p('全部训练、验证和ETIS图像与标注的尺寸均一致，预处理使用同一坐标缩放，无独立随机测试变换。尺寸一致不能证明每张标注语义正确；本次只对下列目的性选取的案例做视觉核查，不宣称人工审核全部标注。已知三对相同图像、不同标注条目保持原协议，不做删除。')
+body+='<h2>五、把典型错误看清楚</h2>'+emb('图2_典型错误与对照.png')
+body+=p('固定seed6018，案例按错误类型有目的选择，并加入小目标成功对照；不是随机抽样，也不能代替全量统计。完整选图规则记录在case_selection.json。')
+for name,k in selection:
+ r=idx['C2',6018,k];precision='空预测，精确率不定义' if r['precision'] is None else f'精确率{r["precision"]*100:.1f}%'
+ body+=p(f'ID{k}（{name}）：Dice={r["dice"]:.3f}，召回率{r["recall"]*100:.1f}%，{precision}，预测面积为标注的{r["pred_to_gt_area"]:.4f}倍。')
+body+=p('此前四阶段图的ID32：最终Dice=0.413，召回率26.1%，精确率98.8%。也就是说，模型画白的地方大多是对的，但只找到了约四分之一的真实息肉区域；主要问题是明显漏分，不是到处乱画。')
+body+=p('ID90恰好相反：召回率100%，精确率约3.4%，预测区域约为标注的29倍。它几乎包含全部息肉，却把大量背景也当成息肉。因此不能把所有近零Dice都称为“没有找到息肉”。')
+body+=p('ID14面积约8.96%，不是极小目标。seed6018下全黑，其他两个种子预测在错误位置，TP都为0；这说明小目标不是唯一失败因素。seed6018在真实区域的最大概率约0.000012，也不是刚好卡在0.5阈值附近。不能据此在测试集试阈值挑最优结果。')
+body+='<h2>六、结论的证据等级</h2>'
+body+=tb(['证据等级','可以说什么'],[['已确认','许多失败是空预测或严重漏分；同时存在误检；训练与ETIS的小目标占比明显不同。'],['已排查的简单解释','不存在标注因缩放到352而全部消失；本次1176个Dice精确复现旧分数；尺寸及配对缩放检查通过。'],['合理但未证实的原因','小目标覆盖不足、RGB细节损失、冻结骨干限制适应、外观差异等可能参与。'],['不能宣称','已经确定唯一原因；解冻或提高分辨率一定有效；全部标注正确；已达到临床可靠性。']])
+body+='<h2>七、对下一步实验的建议</h2>'
+body+=p('优先把“小目标覆盖”作为下一轮待验证因素：先在训练/验证数据上明确小目标评估方案，再比较基线采样与小目标重采样，其他训练设置保持一致。训练中的≤1%样本只有11张，简单重复可能过拟合，需要同时观察普通目标表现。是否新增训练由后续任务决定，本次没有启动。')
+body+=p('当前证据还不足以直接决定换模块、提高分辨率或解冻骨干。若测试这些因素，应分别设计单因素对照。ETIS已用于诊断，后续针对它作的设计必须标为探索性，不能再将其当作未见过的独立证明。')
+body+='<h2>八、汇报时可以这样说</h2>'
+body+=p('“我们对ETIS全部测试条目重新保存预测后发现，近零分多数伴随严重漏分，并非仅边界不准确。训练集面积占比≤1%的样本只有约0.95%，ETIS为31.63%，存在明显的目标尺寸分布差异。同时，所有标注缩放到352后仍然存在，因此不能简单归因为目标被缩没。当前分析支持将小目标覆盖作为重点验证方向，但具体因果仍需受控实验。”')
+body+='<h2>九、文件与查看方式</h2>'
+body+=p('打开“逐图查看.html”，可切换196个编号和三个种子，查看原图、标注、A/C2预测与概率。images_and_labels保存原图和标注；六个模型种子文件夹保存1176张掩膜和1176张16位概率PNG。概率数值=像素值/65535，不做逐图归一化；统计来自保存前的float32概率。')
+body+=p('all_metrics.json保存TP/FP/FN、召回、精确率、预测面积和概率摘要；dataset_geometry.json保存训练/验证/测试面积与缩放统计；verification.json保存检查点哈希和原分数复核；protocol.json解释阈值、精度与限制。')
+css='body{font-family:"Microsoft YaHei",sans-serif;background:#eef2f5;color:#243746;line-height:1.85}main{max-width:1350px;background:white;margin:25px auto;padding:40px}h2{margin-top:40px;color:#087687}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cad7df;padding:10px;text-align:left}th{background:#eaf2f8}p{font-size:17px}img{max-width:100%;height:auto}'
+(O/'先打开_失败诊断报告.html').write_text('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>ETIS失败诊断</title><style>'+css+'</style><main>'+body+'</main></html>',encoding='utf-8')
+# Interactive local viewer, explicit seed and both models.
+viewer='<!doctype html><html lang="zh"><meta charset="utf-8"><title>ETIS逐图核查</title><style>'+css+'.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.grid img{width:100%;max-height:350px;object-fit:contain;background:#111}select{font-size:20px;padding:8px}pre{white-space:pre-wrap}</style><main><h1>ETIS全部预测逐图核查</h1><p>概率图固定0—1亮度；选择图片编号与种子。当前记录属于测试诊断，不能据此重挑检查点。</p><select id="id" onchange="update()">'
+viewer+=''.join('<option>'+k+'</option>' for k in ids)+'</select><select id="seed" onchange="update()">'+''.join('<option>'+str(s)+'</option>' for s in seeds)+'</select><p id="metrics"></p><div class="grid">'+''.join('<div><h3>'+label+'</h3><img id="'+key+'"></div>' for key,label in [('rgb','原图'),('gt','真实标注'),('am','A预测'),('cm','C2预测'),('ap','A概率'),('cp','C2概率')])+'</div>'
+jsdata={f'{r["variant"]}_{r["seed"]}_{r["id"]}':{k:r[k] for k in ['dice','recall','precision','pred_pixels','gt_pixels']} for r in rows}
+viewer+='<script>const data='+json.dumps(jsdata)+';function update(){let id=document.getElementById("id").value,s=document.getElementById("seed").value;let urls={rgb:"images_and_labels/"+id+"_image.png",gt:"images_and_labels/"+id+"_truth.png",am:"A_seed"+s+"/"+id+"_mask.png",cm:"C2_seed"+s+"/"+id+"_mask.png",ap:"A_seed"+s+"/"+id+"_probability16.png",cp:"C2_seed"+s+"/"+id+"_probability16.png"};for(let k in urls)document.getElementById(k).src=urls[k];let fmt=m=>{let r=data[m+"_"+s+"_"+id];return m+": Dice="+r.dice.toFixed(3)+", 召回="+(r.recall*100).toFixed(1)+"%, 精确率="+(r.precision===null?"空预测，不定义":(r.precision*100).toFixed(1)+"%")+", 预测/标注面积="+(r.pred_pixels/r.gt_pixels).toFixed(4)+"倍";};document.getElementById("metrics").textContent=fmt("A")+"；"+fmt("C2");}update();</script></main></html>'
+(O/'逐图查看.html').write_text(viewer,encoding='utf-8')
+(O/'汇报结论.txt').write_text('ETIS诊断：\n1. C2空预测数量（6018/6019/6020）：57、46、32。\n2. C2近零Dice的209次图片运行中，202次召回≤10%；这是588次图片运行的统计，不是209张独立图片。\n3. 面积≤1%样本：训练11/1160（0.95%），验证4/290（1.38%），ETIS62/196（31.63%）。\n4. 所有ETIS标注缩放到352后均非空，最少128像素；不能说目标直接被缩没。\n5. ID32的Dice0.413主要是漏分：召回26.1%，精确率98.8%。\n6. 支持重点验证小目标覆盖，但因果尚未确定，不自动启动新训练。\n',encoding='utf-8')
+reportfiles=['先打开_失败诊断报告.html','图1_目标面积分布差异.png','图2_典型错误与对照.png','汇报结论.txt','diagnostic_summary.json','verification.json','protocol.json','case_selection.json']
+with zipfile.ZipFile(O.parent/'ETIS失败诊断_阅读包_20261117.zip','w',zipfile.ZIP_DEFLATED) as z:
+ for fn in reportfiles:z.write(O/fn,fn)
+expected=196*6
+assert len(list(O.glob('*_seed*/*_mask.png')))==expected
+assert len(list(O.glob('*_seed*/*_probability16.png')))==expected
+assert len(list((O/'images_and_labels').glob('*_image.png')))==196
+for m in ['A','C2']:
+ for seed in seeds:
+  assert (O/f'{m}_seed{seed}'/'metrics.json').exists()
+print('Verified files: 1176 masks, 1176 probability maps, 196 originals; report bundle ready.')
+

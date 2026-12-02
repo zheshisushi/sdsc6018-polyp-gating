@@ -1,0 +1,46 @@
+import os
+os.environ['CUBLAS_WORKSPACE_CONFIG']=':4096:8'
+from pathlib import Path
+import json,sys,hashlib
+import numpy as np
+from PIL import Image
+import torch
+from torch.nn import functional as F
+ROOT=Path(__file__).resolve().parents[1]/'outputs'
+sys.path.insert(0,str(ROOT/'location_experiment'))
+from baseline_lib.model import Baseline
+from train_abc import PilotDataset
+O=ROOT/'report_ready_20261111'
+load=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+selection=load(O/'case_selection.json')
+manifest={(r['dataset'],r['stem']):r for r in load(ROOT/'budget60_comparison/test_manifest_reference.json')}
+records=[dict(manifest[tuple(c['key'])],id=c['key'][1]) for c in selection['cases']]
+runs=load(ROOT/'budget60_comparison/summary.json')['runs']+load(ROOT/'location_experiment/verification/completed_training_summary.json')['runs']
+torch.set_num_threads(4);torch.use_deterministic_algorithms(True)
+torch.backends.cudnn.benchmark=False;torch.backends.cudnn.deterministic=True
+torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+ds=PilotDataset(records);provenance=[]
+for v in ['A','B2','C2']:
+ run=next(r for r in runs if r['variant']==v and r['seed']==6018)
+ path=Path(run['path'])/'best_model.pth'
+ model=Baseline(v).cuda().eval();model.load_state_dict(torch.load(path,map_location='cpu',weights_only=True))
+ prior={(r['dataset'],r['id']):r for r in load(ROOT/('test_evaluation_60' if v=='A' else 'test_evaluation_location_20261111_094206')/f'{v}_seed6018_per_image.json')}
+ with torch.inference_mode():
+  for start in [0,2]:
+   x=torch.stack([ds[i][0] for i in range(start,start+2)]).cuda()
+   with torch.autocast('cuda',dtype=torch.bfloat16):logits=model(x)[0]
+   for j,i in enumerate(range(start,start+2)):
+    r=records[i];folder=O/'cases'/f'{i+1}_{r["dataset"]}_{r["id"]}';folder.mkdir(parents=True,exist_ok=True)
+    with Image.open(r['image']) as im:im.convert('RGB').save(folder/'image.png')
+    with Image.open(r['mask']) as im:t=np.array(im.convert('L'))>127
+    Image.fromarray(t.astype('uint8')*255).save(folder/'mask.png')
+    prob=F.interpolate(logits[j:j+1].float(),size=t.shape,mode='bilinear',align_corners=False).sigmoid()[0,0].cpu().numpy()
+    pred=prob>.5;Image.fromarray(pred.astype('uint8')*255).save(folder/f'{v}_prediction.png')
+    np.save(folder/f'{v}_probability.npy',prob)
+    dice=float((2*(pred&t).sum()+1e-7)/(pred.sum()+t.sum()+1e-7));expected=prior[r['dataset'],r['id']]['dice']
+    # Identical protocol; GPU convolution may differ slightly with batch composition.
+    assert abs(dice-expected)<.003,(v,r['id'],dice,expected)
+    provenance.append(dict(variant=v,seed=6018,dataset=r['dataset'],id=r['id'],checkpoint=str(path),checkpoint_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),dice=dice,previous_dice=expected,absolute_difference=abs(dice-expected),case_folder=folder.relative_to(O).as_posix()))
+ del model
+ print(v,'four predictions saved',flush=True)
+(O/'prediction_provenance.json').write_text(json.dumps(provenance,indent=2),encoding='utf-8')

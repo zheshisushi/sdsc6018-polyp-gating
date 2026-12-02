@@ -1,0 +1,29 @@
+from pathlib import Path
+import json
+R=Path(__file__).resolve().parents[1]/'outputs'
+O=R/'report_ready_20261111';O.mkdir(exist_ok=True)
+load=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+allrows={}
+for v in ['A','B2','C2']:
+ for seed in [6018,6019,6020]:
+  folder=R/('test_evaluation_60' if v=='A' else 'test_evaluation_location_20261111_094206')
+  allrows[v,seed]={(r['dataset'],r['id']):r for r in load(folder/f'{v}_seed{seed}_per_image.json')}
+base=allrows['A',6018];eligible=[]
+for k,a in base.items():
+ if k[0]=='CVC-300' or (k[0]=='CVC-ClinicDB' and k[1] in ['14','21','106','119']):continue
+ c=allrows['C2',6018][k]
+ ds=[allrows['C2',s][k]['dice']-allrows['A',s][k]['dice'] for s in [6018,6019,6020]]
+ eligible.append(dict(key=list(k),a=a['dice'],c=c['dice'],b=allrows['B2',6018][k]['dice'],delta=c['dice']-a['dice'],bf=c['boundary_f1_352']-a['boundary_f1_352'],area=a['foreground_fraction'],deltas=ds))
+groups={
+ 'boundary':[r for r in eligible if .55<r['a']<.93 and .02<r['delta']<.15 and r['bf']>.08 and sum(x>0 for x in r['deltas'])>=2 and r['area']>.05],
+ 'failure':[r for r in eligible if r['a']>.5 and -.35<r['delta']<-.12 and sum(x<0 for x in r['deltas'])>=2],
+ 'difficult':[r for r in eligible if r['key'][0] in ['CVC-ColonDB','ETIS-LaribPolypDB'] and .25<r['a']<.65 and .35<r['c']<.75 and abs(r['delta'])<.15 and r['area']>.05],
+ 'small':[r for r in eligible if .005<r['area']<=.05 and .6<r['a']<.9 and .02<r['delta']<.15 and sum(x>0 for x in r['deltas'])>=2]
+}
+selected=[]
+for category,candidates in groups.items():
+ candidates.sort(key=lambda r: abs(r['delta']-({'failure':-.2,'difficult':.05}.get(category,.08))))
+ print(category,json.dumps(candidates[:4],ensure_ascii=False))
+ target={'boundary':['Kvasir','cju5hi52odyf90817prvcwg45'],'failure':['CVC-ColonDB','138'],'difficult':['ETIS-LaribPolypDB','32'],'small':['ETIS-LaribPolypDB','128']}[category]
+ r=next(r for r in candidates if r['key']==target);selected.append(dict(category=category,**r))
+(O/'case_selection.json').write_text(json.dumps(dict(seed=6018,selection='Purposeful illustrative selection with fixed seed; no CVC300 or four changed ClinicDB masks; moderate changes; cross-seed scores checked; not random or representative',cases=selected),indent=2),encoding='utf-8')

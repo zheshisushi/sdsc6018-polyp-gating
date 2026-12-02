@@ -1,0 +1,108 @@
+from pathlib import Path
+import json,math
+import numpy as np
+from PIL import Image,ImageDraw,ImageFont,ImageOps
+R=Path(__file__).resolve().parents[1]/'outputs';O=R/'report_ready_20261111';F=O/'figures';F.mkdir(exist_ok=True)
+load=lambda p:json.loads(p.read_text(encoding='utf-8-sig'))
+FONT='C:/Windows/Fonts/msyh.ttc'
+def font(n):return ImageFont.truetype(FONT,n)
+def txt(d,xy,s,n=30,fill='#20252c',anchor=None):d.text(xy,s,font=font(n),fill=fill,anchor=anchor)
+def box(d,rect,lines,fill='#edf3f7',n=32):
+ d.rounded_rectangle(rect,radius=16,fill=fill,outline='#7c8994',width=2)
+ x0,y0,x1,y1=rect
+ for i,s in enumerate(lines):txt(d,((x0+x1)/2,(y0+y1)/2+(i-(len(lines)-1)/2)*(n+12)),s,n,anchor='mm')
+def arrow(d,pts,color='#536574',width=4):
+ d.line(pts,fill=color,width=width);a,b=pts[-2:];ang=math.atan2(b[1]-a[1],b[0]-a[0]);L=15
+ d.polygon([b,(b[0]-L*math.cos(ang-.5),b[1]-L*math.sin(ang-.5)),(b[0]-L*math.cos(ang+.5),b[1]-L*math.sin(ang+.5))],fill=color)
+def save(im,name):
+ im.save(F/(name+'.png'),dpi=(300,300));im.save(F/(name+'.pdf'),'PDF',resolution=300)
+
+im=Image.new('RGB',(2400,1480),'white');d=ImageDraw.Draw(im)
+txt(d,(60,35),'图1  模型结构与门控配置',48)
+txt(d,(60,105),'352×352 输入；骨干参数及其 BatchNorm 统计冻结；三路 context 输出均为 32 通道',29)
+box(d,(60,255,300,455),['输入图像','352×352'])
+box(d,(370,220,690,490),['Res2Net','冻结骨干'])
+arrow(d,[(300,355),(370,355)])
+for idx,(name,res,y) in enumerate([('context2','44×44',180),('context3','22×22',360),('context4','11×11',540)]):
+ arrow(d,[(690,355),(740,355),(740,y+55),(800,y+55)])
+ box(d,(800,y,1140,y+110),[name+'  /  '+res])
+ arrow(d,[(1140,y+55),(1210,y+55)])
+ box(d,(1210,y,1490,y+110),['门控 G 或恒等'],fill='#fff3dc')
+ arrow(d,[(1490,y+55),(1570,y+55),(1570,355),(1660,355)])
+box(d,(1660,235,2320,475),['PAA_d 多尺度解码','UACA 按 4 → 3 → 2 逐级细化','各级同时接收相应门控后特征'])
+txt(d,(1690,505),'输出：a2 为最终预测；a2/a3/a4/a5 联合监督',25)
+txt(d,(60,690),'插入位置与额外可训练参数',35)
+for i,s in enumerate(['A：三路均恒等 → +0','B / C：三路均加入 G → 合计 +30','B2 / C2：仅 context2 加入 G → +10']):txt(d,(60,755+i*58),s,31)
+txt(d,(60,985),'门控 G 的内部计算',35)
+box(d,(60,1050,520,1210),['B：mean_channel(|F|)','C：mean_channel(Sobel幅值)'],n=28)
+box(d,(590,1050,1050,1210),['描述图 ÷ (空间均值 + ε)','得到单通道空间描述'],n=28)
+box(d,(1120,1050,1500,1210),['3×3 卷积  1→1','含偏置，共10个参数'],n=28)
+box(d,(1570,1050,1870,1210),['2×sigmoid','空间权重 W'],n=28)
+box(d,(1940,1050,2320,1210),['输出 F × W','广播到全部通道'],n=28)
+for a,b in [(520,590),(1050,1120),(1500,1570),(1870,1940)]:arrow(d,[(a,1130),(b,1130)])
+txt(d,(60,1260),'Sobel：固定逐通道 x/y 核，幅值 sqrt(gx²+gy²+ε)；投影卷积零初始化，因此初始 W=1。',29)
+txt(d,(60,1330),'本项目改编模型示意，不是官方 UACANet 的完整复现，也不是提案中的32通道残差 ESAM。',29)
+save(im,'figure1_architecture')
+
+# Raw histories and running maximum: maximize per seed before averaging.
+runs=load(R/'budget60_comparison/summary.json')['runs'];curves={}
+for v in 'ABC':
+ curves[v]=np.array([[r['val_dice'] for r in load(Path(run['path'])/'history.json')] for run in runs if run['variant']==v])
+ assert curves[v].shape==(3,60)
+colors={'A':'#253746','B':'#ca7b19','C':'#087f8c'}
+im=Image.new('RGB',(2400,1180),'white');d=ImageDraw.Draw(im)
+txt(d,(60,30),'图3  训练预算改变验证集检查点的排名',48)
+export={}
+for panel in [0,1]:
+ x0=120+panel*1180;y0=210;w=1000;h=650
+ lo,hi=(.45,.92) if panel==0 else (.84,.895)
+ start=1 if panel==0 else 20
+ def xy(ep,val):return (x0+(ep-start)/(60-start)*w,y0+(hi-val)/(hi-lo)*h)
+ txt(d,(x0,120),'a  每轮验证 Dice' if panel==0 else 'b  截至该轮的最佳验证 Dice',35)
+ ticks=[.5,.6,.7,.8,.9] if panel==0 else [.84,.85,.86,.87,.88,.89]
+ for val in ticks:
+  yy=xy(start,val)[1];d.line([(x0,yy),(x0+w,yy)],fill='#dfe4e9',width=2);txt(d,(x0-15,yy),f'{val*100:.0f}',26,anchor='rm')
+ for ep in ([1,10,20,30,40,50,60] if panel==0 else [20,30,40,50,60]):txt(d,(xy(ep,lo)[0],y0+h+16),str(ep),27,anchor='mt')
+ d.line([(x0,y0),(x0,y0+h),(x0+w,y0+h)],fill='#444444',width=3)
+ txt(d,(x0,y0-45),'Dice (%)',26);txt(d,(x0+w/2,y0+h+65),'训练轮次',29,anchor='mt')
+ for ep in [30,60]:
+  xx=xy(ep,lo)[0];d.line([(xx,y0),(xx,y0+h)],fill='#aeb7c0',width=2)
+ for v in 'ABC':
+  raw=curves[v];arr=raw if panel==0 else np.maximum.accumulate(raw,axis=1)
+  mean=arr.mean(0)
+  for seedline in arr:
+   pts=[xy(i+1,float(y)) for i,y in enumerate(seedline) if i+1>=start and lo<=y<=hi]
+   d.line(pts,fill={'A':'#b3bac0','B':'#ead3b3','C':'#afd9db'}[v],width=2)
+  d.line([xy(i+1,float(y)) for i,y in enumerate(mean) if i+1>=start],fill=colors[v],width=6)
+  if panel==1:
+   export[v]={'best_mean30':float(mean[29]),'best_mean60':float(mean[59])}
+   for ep in [30,60]:
+    x,y=xy(ep,float(mean[ep-1]));d.ellipse((x-7,y-7,x+7,y+7),fill=colors[v])
+ for i,v in enumerate('ABC'):
+  xx=x0+150*i;d.line([(xx,960),(xx+50,960)],fill=colors[v],width=6);txt(d,(xx+65,960),v,30,anchor='lm')
+txt(d,(60,1030),'细线：各随机种子；粗线：三个种子均值。右图先对每个种子取历史最大值，再取均值；纵轴局部放大。',28)
+txt(d,(60,1090),'30轮：B 87.887 > C 87.828 > A 87.613；60轮：A 88.786 > B 88.576 > C 88.498（%）。',30)
+save(im,'figure3_budget');(O/'budget_plot_values.json').write_text(json.dumps(export,indent=2))
+
+provenance=load(O/'prediction_provenance.json');sel=load(O/'case_selection.json')['cases']
+im=Image.new('RGB',(2200,1660),'white');d=ImageDraw.Draw(im)
+txt(d,(50,20),'图2  固定种子测试案例与失败分析',44)
+txt(d,(50,80),'seed 6018；按验证 Dice 选出的60轮检查点；白色为预测/标注前景；图像保持原始宽高比',27)
+cw=390;left=240;rowh=345;top=160
+for j,label in enumerate(['原图','真实标注','A','B2','C2']):txt(d,(left+j*cw+cw/2,135),label,31,anchor='mm')
+labels={'boundary':'边界改善','failure':'失败案例','difficult':'困难案例','small':'小目标'}
+for i,c in enumerate(sel):
+ y=top+i*rowh;prov=next(r for r in provenance if r['dataset']==c['key'][0] and r['id']==c['key'][1]);folder=O/prov['case_folder']
+ txt(d,(25,y+35),labels[c['category']],32)
+ name=c['key'][0].replace('CVC-','').replace('-LaribPolypDB','')
+ txt(d,(25,y+90),name,27);txt(d,(25,y+133),'案例 '+str(i+1),26)
+ txt(d,(25,y+180),f"面积 {c['area']*100:.2f}%",25)
+ for j,file in enumerate(['image.png','mask.png','A_prediction.png','B2_prediction.png','C2_prediction.png']):
+  with Image.open(folder/file) as src:tile=ImageOps.contain(src.convert('RGB'),(cw-15,270),Image.Resampling.LANCZOS if j==0 else Image.Resampling.NEAREST)
+  x=left+j*cw;im.paste(tile,(x+(cw-tile.width)//2,y+(270-tile.height)//2))
+  if j>=2:
+   v=['A','B2','C2'][j-2];r=next(r for r in provenance if r['variant']==v and r['dataset']==c['key'][0] and r['id']==c['key'][1]);txt(d,(x+cw/2,y+292),f"Dice {r['dice']:.3f}",27,anchor='mm')
+ d.line([(20,y+rowh-15),(2180,y+rowh-15)],fill='#dddddd',width=2)
+txt(d,(50,1575),'按改善、失败、难例和小目标目的选取；不是随机样本，不能替代全测试集统计。完整ID及预测文件随材料提供。',25)
+save(im,'figure2_cases')
+print('Three figures saved:',F)

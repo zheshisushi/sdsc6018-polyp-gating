@@ -1,0 +1,108 @@
+"""Fixed-protocol evaluation of all nine saved models on the local test package."""
+import os
+os.environ['CUBLAS_WORKSPACE_CONFIG']=':4096:8'
+from pathlib import Path
+import sys,json,hashlib,statistics,csv
+import numpy as np
+from PIL import Image,ImageFilter
+import torch
+from torch.nn import functional as F
+from torch.utils.data import DataLoader
+
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE/'abc_experiment'))
+from train_abc import PilotDataset
+from baseline_lib.model import Baseline
+OUT=HERE/'test_evaluation_60'
+
+def boundary(x):
+    p=np.pad(x,1,constant_values=False)
+    interior=np.logical_and.reduce([p[y:y+x.shape[0],z:z+x.shape[1]] for y in range(3) for z in range(3)])
+    return x & ~interior
+
+def dilate(x):
+    return np.array(Image.fromarray(x.astype(np.uint8)*255).filter(ImageFilter.MaxFilter(5)))>0
+
+def bf1(pred,truth):
+    a,b=boundary(pred),boundary(truth)
+    if not a.any() or not b.any():return float(not a.any() and not b.any())
+    precision=(a&dilate(b)).sum()/a.sum()
+    recall=(b&dilate(a)).sum()/b.sum()
+    return float(2*precision*recall/(precision+recall)) if precision+recall else 0.
+
+def mean_rows(rows):
+    return {k:float(np.mean([r[k] for r in rows])) if rows else None for k in ['dice','iou','mae','boundary_f1_352']}
+
+def main():
+    OUT.mkdir(exist_ok=False)
+    torch.set_num_threads(4)
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cudnn.benchmark=False
+    torch.backends.cudnn.deterministic=True
+    torch.backends.cuda.matmul.allow_tf32=False
+    torch.backends.cudnn.allow_tf32=False
+    square=np.zeros((352,352),bool);square[80:160,80:160]=True
+    assert bf1(square,square)==1 and bf1(square,np.zeros_like(square))==0
+    moved=np.roll(square,100,axis=0);assert bf1(square,moved)==0
+    source=json.loads((HERE/'budget60_comparison'/'test_manifest_reference.json').read_text(encoding='utf-8'))
+    records=[dict(r,id=r['stem']) for r in source if r['dataset']!='TrainDataset']
+    runs=json.loads((HERE/'budget60_comparison'/'summary.json').read_text())['runs']
+    assert len(runs)==9 and len({(r['variant'],r['seed']) for r in runs})==9
+    # Ensure evaluation uses the same implementation as every training run.
+    for r in runs:
+        c=json.loads((Path(r['path'])/'config.json').read_text())
+        for name,digest in c['code_sha256'].items():
+            assert hashlib.sha256((HERE/'abc_experiment'/name).read_bytes()).hexdigest()==digest,name
+    protocol=dict(scope='60-epoch follow-up evaluation; local images matched user-downloaded PraNet-linked archive; ClinicDB reference masks, other binary masks verified equivalent; not official model reproduction',
+        checkpoint='All nine best validation Dice checkpoints; no test-based selection',
+        segmentation='Native-size logits bilinear align_corners=False, sigmoid >0.5, GT grayscale >127; macro per-image Dice/IoU, probability MAE; no per-image min-max normalization',
+        boundary='Supplementary BF1 at 352x352, GT nearest resized, logits sigmoid >0.5; inner 8-neighbor boundary; 2-pixel Chebyshev matching tolerance; empty/empty=1, one empty=0',
+        size_groups='Native GT foreground fraction: small <=0.05, medium >0.05 and <=0.20, large >0.20; area proxy, not clinical size',
+        caveats=['CVC-300 completely overlaps ColonDB in local RGB content; report as diagnostic only','Within-test duplicates and conflicting annotations retained without alteration','Near-similar development/test candidates; not patient-independent','These definitions differ from original repository metrics; no direct literature ranking'],
+        primary_aggregation='Separate dataset rows; never average five datasets into a headline score',
+        dataset_manifest_sha256=hashlib.sha256((HERE/'budget60_comparison'/'test_manifest_reference.json').read_bytes()).hexdigest(),
+        evaluator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),torch=str(torch.__version__),gpu=torch.cuda.get_device_name(0))
+    (OUT/'protocol.json').write_text(json.dumps(protocol,indent=2))
+    (OUT/'test_manifest.json').write_text(json.dumps(records,indent=2))
+    loader=DataLoader(PilotDataset(records),batch_size=2,shuffle=False,num_workers=0)
+    truth=[]
+    for r in records:
+        with Image.open(r['mask']) as im:t=np.array(im.convert('L'))>127
+        small=np.array(Image.fromarray(t.astype(np.uint8)*255).resize((352,352),Image.Resampling.NEAREST))>0
+        truth.append((t,small))
+    summaries=[]
+    for run in runs:
+        tag=f"{run['variant']}_seed{run['seed']}";path=Path(run['path'])/'best_model.pth'
+        model=Baseline(run['variant']).cuda().eval()
+        model.load_state_dict(torch.load(path,map_location='cpu',weights_only=True),strict=True)
+        rows=[]
+        with torch.inference_mode():
+            for x,_,ids in loader:
+                with torch.autocast('cuda',dtype=torch.bfloat16):logits=model(x.cuda())[0]
+                assert torch.isfinite(logits).all()
+                for k,i in enumerate(ids.tolist()):
+                    r=records[i];t,small=truth[i]
+                    prob=F.interpolate(logits[k:k+1].float(),size=t.shape,mode='bilinear',align_corners=False).sigmoid()[0,0].cpu().numpy()
+                    p=prob>.5;inter=(p&t).sum();union=(p|t).sum()
+                    area=float(t.mean());group='small' if area<=.05 else 'medium' if area<=.20 else 'large'
+                    rows.append(dict(dataset=r['dataset'],id=r['id'],image_sha256=r['image_sha256'],foreground_fraction=area,size_group=group,
+                        dice=float((2*inter+1e-7)/(p.sum()+t.sum()+1e-7)),iou=float((inter+1e-7)/(union+1e-7)),mae=float(np.abs(prob-t).mean()),
+                        boundary_f1_352=bf1(logits[k,0].float().sigmoid().cpu().numpy()>.5,small)))
+                if len(rows)%200==0:print(tag,len(rows),'/',len(records),flush=True)
+        (OUT/f'{tag}_per_image.json').write_text(json.dumps(rows,indent=2))
+        for dataset in sorted({r['dataset'] for r in rows}):
+            subset=[r for r in rows if r['dataset']==dataset]
+            summaries.append(dict(variant=run['variant'],seed=run['seed'],dataset=dataset,count=len(subset),checkpoint_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                **mean_rows(subset),groups={g:dict(count=len(z:=[r for r in subset if r['size_group']==g]),**mean_rows(z)) for g in ['small','medium','large']}))
+        (OUT/'per_run_summary.json').write_text(json.dumps(summaries,indent=2))
+        print(tag,'COMPLETE',flush=True)
+        del model
+    aggregate=[]
+    for d in sorted({r['dataset'] for r in summaries}):
+        for v in 'ABC':
+            subset=[r for r in summaries if r['dataset']==d and r['variant']==v]
+            aggregate.append(dict(dataset=d,variant=v,**{k:dict(mean=statistics.mean(r[k] for r in subset),sample_sd=statistics.stdev(r[k] for r in subset)) for k in ['dice','iou','mae','boundary_f1_352']}))
+    (OUT/'aggregate.json').write_text(json.dumps(aggregate,indent=2))
+    print('ALL 45 MODEL/DATASET EVALUATIONS COMPLETE',flush=True)
+
+if __name__=='__main__':main()

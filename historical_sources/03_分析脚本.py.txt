@@ -1,0 +1,148 @@
+
+from pathlib import Path
+import json,hashlib,html,base64,zipfile
+import numpy as np
+from PIL import Image,ImageDraw,ImageFont
+src=Path(r'<ORIGINAL_WORKSPACE>\outputs')
+out=Path(r'<ORIGINAL_PROJECT>\ETIS全面分析_20261117');out.mkdir(exist_ok=True)
+models=['A','B','C','B2','C2']; seeds=[6018,6019,6020]; arrays={}; provenance=[]
+manifest=json.loads((src/'budget60_comparison'/'test_manifest_reference.json').read_text(encoding='utf-8'))
+manifest={r['stem']:r for r in manifest if r['dataset']=='ETIS-LaribPolypDB'}
+ids=sorted(manifest,key=int); assert len(ids)==196
+areas=[]
+for k in ids:
+ r=manifest[k]; mask=np.array(Image.open(r['mask']).convert('L'))>127
+ area=float(mask.mean());assert abs(area-r['foreground_fraction'])<1e-10
+ areas.append(area)
+area=np.array(areas)
+for m in models:
+ folder=src/('test_evaluation_60' if m in ['A','B','C'] else 'test_evaluation_location_20261111_094206')
+ runs=[]
+ for seed in seeds:
+  path=folder/f'{m}_seed{seed}_per_image.json'
+  raw=path.read_bytes();rr=[r for r in json.loads(raw) if r['dataset']=='ETIS-LaribPolypDB']
+  assert len(rr)==196
+  rows={r['id']:r for r in rr};assert set(rows)==set(ids)
+  for i,k in enumerate(ids):
+   assert rows[k]['image_sha256']==manifest[k]['image_sha256']
+   assert abs(rows[k]['foreground_fraction']-area[i])<1e-10
+  runs.append([rows[k]['dice'] for k in ids])
+  provenance.append({'path':str(path),'sha256':hashlib.sha256(raw).hexdigest()})
+ arrays[m]=np.array(runs)
+a=arrays['A'];c=arrays['C2']; avg={m:v.mean(axis=0) for m,v in arrays.items()}
+groups=[('≤1%',area<=.01),('1%–5%',(area>.01)&(area<=.05)),('5%–20%',(area>.05)&(area<=.20)),('>20%',area>.20)]
+def ranks(x):
+ u,inv,cnt=np.unique(x,return_inverse=True,return_counts=True)
+ return (np.cumsum(cnt)-cnt+(cnt-1)/2+1)[inv]
+def rho(x,y):return float(np.corrcoef(ranks(x),ranks(y))[0,1])
+stats={}
+for m,v in arrays.items():
+ stats[m]={'seed_mean':v.mean(axis=1).tolist(),'mean':float(v.mean()),'seed_sd':float(v.mean(axis=1).std(ddof=1)),
+ 'below_05':(v<.5).sum(axis=1).tolist(),'at_most_01':(v<=.1).sum(axis=1).tolist(),
+ 'at_most_001':(v<=.01).sum(axis=1).tolist(),'at_most_02':(v<=.2).sum(axis=1).tolist(),
+ 'numeric_zero':(v<=1e-6).sum(axis=1).tolist(),
+ 'all_seed_near':int((v<=.1).all(axis=0).sum()),'any_seed_near':int((v<=.1).any(axis=0).sum()),
+ 'all_seed_low':int((v<.5).all(axis=0).sum()),'spearman_area_mean_dice':rho(area,v.mean(axis=0)),
+ 'groups':[{'area':name,'n':int(mask.sum()),'mean':float(v[:,mask].mean()),'near_rate':float((v[:,mask]<=.1).mean()),'low_rate':float((v[:,mask]<.5).mean()),'seed_means':v[:,mask].mean(axis=1).tolist()} for name,mask in groups]}
+consistent=(c<=.1).all(axis=0);az=(a<=.1).all(axis=0)
+all_models_near=np.stack(list(arrays.values())).max(axis=(0,1))<=.1
+delta=avg['C2']-avg['A']
+detail=[]
+for i,k in enumerate(ids):
+ row={'id':k,'area_fraction':float(area[i]),'native_size':manifest[k]['size'],'A_mean':float(avg['A'][i]),'C2_mean':float(avg['C2'][i]),'C2_minus_A':float(delta[i]),'C2_seed_range':float(np.ptp(c[:,i])),'C2_all_seed_near':bool(consistent[i]),'C2_any_seed_near':bool((c[:,i]<=.1).any()),'image':manifest[k]['image'],'mask':manifest[k]['mask']}
+ for m in models:row[m+'_dice_by_seed']=arrays[m][:,i].tolist()
+ detail.append(row)
+detail.sort(key=lambda r:(r['C2_mean'],int(r['id'])))
+summary={'n':196,'seeds':seeds,'analysis_unit':'196 images; 588 image-run measurements per model are not independent images','area_verified_from_native_masks':True,'models':stats,'consistent_near_ids':[ids[i] for i in np.flatnonzero(consistent)],'all_15_runs_near_ids':[ids[i] for i in np.flatnonzero(all_models_near)],'paired':{'mean_delta':float(delta.mean()),'images_improved_mean':int((delta>1e-6).sum()),'images_worse_mean':int((delta< -1e-6).sum()),'images_tied':int((abs(delta)<=1e-6).sum()),'consistent_near_both_A_C2':int((consistent&az).sum()),'A_consistent_near_not_C2':int((az&~consistent).sum()),'C2_consistent_near_not_A':int((consistent&~az).sum())},'image_hash_unique':len({r['image_sha256'] for r in manifest.values()}),'sources':provenance}
+hashgroups={}
+for i,k in enumerate(ids):hashgroups.setdefault(manifest[k]['image_sha256'],[]).append(i)
+summary['duplicate_groups']=[[ids[i] for i in inds] for inds in hashgroups.values() if len(inds)>1]
+summary['group_weighted_sensitivity']={m:float(np.mean([avg[m][inds].mean() for inds in hashgroups.values()])) for m in models}
+(out/'统计汇总.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
+(out/'全部196张逐图明细.json').write_text(json.dumps(detail,ensure_ascii=False,indent=2),encoding='utf-8')
+(out/'分析脚本.py').write_text(Path(__file__).read_text(encoding='utf-8') if '__file__' in globals() and Path(__file__).is_file() else '# 本次分析读取现有逐图JSON与原生标注，未运行模型。\n',encoding='utf-8')
+font=r'C:\Windows\Fonts\msyh.ttc'
+def txt(d,pos,s,n=24,color='#203346'):d.text(pos,s,font=ImageFont.truetype(font,n),fill=color)
+im=Image.new('RGB',(1450,850),'white');d=ImageDraw.Draw(im)
+txt(d,(40,25),'ETIS：目标面积与分割表现',36)
+txt(d,(40,85),'面积=原生标注像素 / 图像像素；每组包含相同图片，三个种子先逐图平均',23)
+x0,y0,x1,y1=120,660,1370,180
+for j in range(6):
+ y=y0-j*(y0-y1)/5;d.line((x0,y,x1,y),fill='#dce3e9',width=2);txt(d,(55,y-15),f'{j*20}%',22)
+for i,(name,mask) in enumerate(groups):
+ cx=270+i*300
+ for m,shift,color in [('A',-60,'#596879'),('C2',30,'#008b95')]:
+  val=float(arrays[m][:,mask].mean()); y=y0-val*(y0-y1)
+  d.rectangle((cx+shift,y,cx+shift+65,y0),fill=color)
+  txt(d,(cx+shift-10,y-35),f'{val*100:.1f}',23)
+ txt(d,(cx-55,680),name,25);txt(d,(cx-55,723),f'n={mask.sum()}',23)
+txt(d,(180,123),'灰：A',24,'#596879');txt(d,(400,123),'青：C2',24,'#008b95')
+txt(d,(45,785),'描述性关联，不证明小尺寸是唯一原因；>20% 组仅6张，结果需谨慎。',24)
+im.save(out/'面积分组表现.png')
+im=Image.new('RGB',(1450,850),'white');d=ImageDraw.Draw(im)
+txt(d,(45,25),'ETIS：C2逐图平均Dice与标注面积',36)
+txt(d,(45,85),'每个点是一张图（n=196），纵轴为三个种子的平均Dice；横轴为对数刻度',23)
+x0,x1,y0,y1=130,1380,700,160
+lo=min(-4,float(np.floor(np.log10(area.min()))));hi=0
+for j in range(6):
+ y=y0-j*(y0-y1)/5;d.line((x0,y,x1,y),fill='#dce3e9',width=2);txt(d,(60,y-15),f'{j/5:.1f}',22)
+for v in [.0001,.001,.01,.1,1]:
+ if np.log10(v)>=lo:
+  x=x0+(np.log10(v)-lo)/(hi-lo)*(x1-x0);d.line((x,y1,x,y0),fill='#e5ebef',width=1);txt(d,(x-35,y0+15),f'{v*100:g}%',22)
+for i in range(196):
+ x=x0+(np.log10(area[i])-lo)/(hi-lo)*(x1-x0);y=y0-avg['C2'][i]*(y0-y1)
+ color='#c34c43' if consistent[i] else '#008b95'
+ d.ellipse((x-5,y-5,x+5,y+5),fill=color)
+txt(d,(45,780),f'红点：三个种子均Dice≤0.1（{consistent.sum()}张）；Spearman描述性相关 r={rho(area,avg["C2"]):.3f}',24)
+im.save(out/'面积与Dice散点.png')
+
+def table(headers,rows):
+ return '<table><thead><tr>'+''.join('<th>'+html.escape(str(x))+'</th>' for x in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+html.escape(str(x))+'</td>' for x in row)+'</tr>' for row in rows)+'</tbody></table>'
+def image(fn):
+ return '<img src="data:image/png;base64,'+base64.b64encode((out/fn).read_bytes()).decode()+'">'
+def p(s):return '<p>'+html.escape(s)+'</p>'
+body='<h1>ETIS 全部196张：低分与目标面积分析</h1>'
+body+=p('2026-11-17｜仅分析现有60轮检查点的测试分数，未重新训练、未重新推理、未按测试重选检查点。五模型×三个种子×196张，共2940条已有逐图记录。')
+body+='<h2>1. 统计定义与核验</h2>'
+body+=p('低分定义为Dice<0.5；近零重合定义为Dice≤0.1；数值接近零定义为Dice≤1e-6。这些是本次诊断阈值，不是临床标准。另保存≤0.01、≤0.2的敏感性统计。所有196张标注面积均重新读取原生掩膜（灰度>127）核对，15份记录的图片ID、图像哈希和面积一致。')
+body+=p('不能把Dice≤0.1直接计为“完全漏检”：现有记录没有硬预测面积、TP、FN或召回率，无法区分空预测、位置错位、大量误检等原因。Dice与IoU不能补足这些信息，MAE是概率误差，也不能据此反推。以下称为“近零重合”，不把它冒充漏检率。')
+body+=p('按现有图像哈希共有193组。重复编号对为20/22、127/131、172/175，三对的标注面积不同；这里保留原196条测试协议，不删除或择优选标注。按每个图像哈希组等权、组内条目平均的敏感性分析：A='+format(summary['group_weighted_sensitivity']['A'],'.3f')+'，C2='+format(summary['group_weighted_sensitivity']['C2'],'.3f')+'。这不是重新定义主结果，也不解决标注差异。')
+body+='<h2>2. 不是几张图把平均分拉低</h2>'
+body+=table(['模型','均值±种子SD','Dice<0.5：6018/6019/6020','Dice≤0.1：6018/6019/6020','三次均≤0.1'],[[m,f'{stats[m]["mean"]:.3f} ± {stats[m]["seed_sd"]:.3f}',str(stats[m]['below_05']),str(stats[m]['at_most_01']),stats[m]['all_seed_near']] for m in models])
+body+=p(f'C2的三个种子分别有80、75、54张近零重合，约占40.8%、38.3%、27.6%。46张（23.5%）三次都近零重合，89张（45.4%）至少一次近零重合；三次都低于0.5有{stats["C2"]["all_seed_low"]}张。')
+body+=p(f'C2数值接近零（≤1e-6）的数量为{stats["C2"]["numeric_zero"]}。这意味着与真实区域几乎没有重合，但不证明输出全黑。种子6018、6019、6020的平均Dice分别为0.456、0.457、0.537，显示训练随机性影响明显。')
+body+='<h2>3. 小目标是否更容易失败？当前数据支持这种关联</h2>'
+body+=table(['标注占比','图片数','A平均Dice','C2平均Dice','C2近零重合比例','C2低分比例'],[[g['area'],g['n'],f'{stats["A"]["groups"][i]["mean"]:.3f}',f'{g["mean"]:.3f}',f'{g["near_rate"]*100:.1f}%',f'{g["low_rate"]*100:.1f}%'] for i,g in enumerate(stats['C2']['groups'])])
+body+=p('两种比例的分母是该组图片数×3次运行；这是重复运行的描述性汇总，不是把三次运行当成三倍独立图片。分组沿用旧协议的5%、20%界限，并在≤5%组内增加≤1%细分。这里“小”指二维像素面积占比，不是临床直径。')
+body+=image('面积分组表现.png')+image('面积与Dice散点.png')
+body+=p(f'面积与逐图平均Dice的Spearman相关：A={stats["A"]["spearman_area_mean_dice"]:.3f}，C2={stats["C2"]["spearman_area_mean_dice"]:.3f}。这是当前集合的描述性关联，未做显著性或因果宣称；图像可能有同患者/相似帧相关性。')
+body+=p('C2在≤1%组比A高约4.16个百分点，但平均Dice仍只有0.308，说明门控没有解决小目标困难。也不能说只要目标大就会成功：ID14的标注占比约8.96%，三个种子仍几乎零重合。')
+body+='<h2>4. 低分集中在哪些图片？</h2>'
+body+=p('C2三个种子都≤0.1的46个图片编号：'+', '.join(summary['consistent_near_ids']))
+body+=p('以下为按C2三种子均值从低到高排列的前20张；完整196张见末尾可搜索表。多个数值非常接近零，低分内部排名不宜过度解读。相邻编号不能直接当成同一患者或视频。')
+body+=table(['ID','面积%','A均值','C2：6018 / 6019 / 6020','C2均值'],[[r['id'],f'{r["area_fraction"]*100:.3f}',f'{r["A_mean"]:.3f}',' / '.join(f'{v:.5f}' for v in r['C2_dice_by_seed']),f'{r["C2_mean"]:.5f}'] for r in detail[:20]])
+body+=p(f'五个模型、三个种子的15次运行都≤0.1的图片有{all_models_near.sum()}张：'+', '.join(summary['all_15_runs_near_ids'])+'。这是共同困难样本的优先核查名单，不证明这些标注有误。')
+body+='<h2>5. C2相对A到底改变了什么？</h2>'
+q=summary['paired']
+body+=p(f'按同一张图的三个种子均值配对：C2较A改善{q["images_improved_mean"]}张、下降{q["images_worse_mean"]}张、数值差≤1e-6的{q["images_tied"]}张；平均提升{delta.mean()*100:.3f}个百分点。A有60张三种子始终近零，C2有46张；两者共同始终近零{q["consistent_near_both_A_C2"]}张。')
+body+=p(f'A始终近零而C2不再始终近零有{q["A_consistent_near_not_C2"]}张；反方向有{q["C2_consistent_near_not_A"]}张。“不再始终近零”只意味着至少一个种子超过0.1，不意味着可靠检出或分割成功。')
+body+=p('这组结果支持“部分图片改善，同时有退步和种子不稳定”的表述；不支持“C2稳定解决ETIS”或“普通门控总是更差”。')
+body+='<h2>6. 下一步先做什么</h2>'
+body+=p('第一优先：对共同近零样本、C2新增失败样本及种子间波动大的样本，补充保存原图、标注和预测，再计算前景召回率与预测面积。这样才能判断究竟是空预测、漏掉目标还是误检太多。此步骤需要少量重新推理，不需要重新训练；本次没有运行。')
+body+=p('第二优先：检查训练/验证数据的小目标占比，以及352缩放后目标像素数量，确认训练中是否缺乏类似样本。当前只分析测试集，不能据此断言训练小目标不足。')
+body+=p('如果以后安排新训练，可优先比较更适合小目标的采样/分辨率方案，或检验冻结骨干的影响。应一次只改变一个因素，在训练/验证数据上做选择，不能围绕这196张测试图反复调参再把它们当作全新验证证据。')
+body+='<h2>7. 全部196张逐图分数（按C2均值升序）</h2>'
+body+=p('可搜索图片ID；面积为原生标注占比。三个数字始终按6018、6019、6020排列。当前表保留五模型全部2940个分数，不只列成功案例。')
+body+='<input id="query" placeholder="输入完整图片ID，例如14" oninput="filterRows()" style="padding:12px;font-size:18px"><div id="details">'
+body+=table(['ID','面积%','A三种子','B三种子','C三种子','B2三种子','C2三种子','C2均值','C2−A'],[[r['id'],f'{r["area_fraction"]*100:.3f}']+[' / '.join(f'{v:.3f}' for v in r[m+'_dice_by_seed']) for m in models]+[f'{r["C2_mean"]:.3f}',f'{r["C2_minus_A"]:+.3f}'] for r in detail])
+body+='</div><script>function filterRows(){let q=document.getElementById("query").value.trim();document.querySelectorAll("#details tbody tr").forEach(r=>r.style.display=(!q||r.cells[0].textContent===q)?"":"none");}</script>'
+body+='<h2>8. 可追溯性与限制</h2>'+p('完整统计汇总、逐图原始精度分数和15个来源文件的SHA256均在同目录JSON中。A/B/C使用test_evaluation_60；B2/C2使用test_evaluation_location_20261111_094206。ETIS标注协议一致，不受ClinicDB四张差异标注影响。196张不是196个经确认独立的患者。阈值分组属于本次探索性诊断，不作为新的模型选择规则。')
+css='body{font-family:"Microsoft YaHei",sans-serif;background:#eef2f5;color:#243746;line-height:1.85}main{background:white;margin:25px auto;max-width:1400px;padding:40px}h2{margin-top:40px;color:#087687}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #d3dce2;padding:9px}th{background:#e8f2f7}img{width:100%;max-width:1300px}p{font-size:17px}#details{overflow:auto}'
+(out/'先打开_ETIS分析报告.html').write_text('<!doctype html><html lang="zh"><meta charset="utf-8"><title>ETIS全量分析</title><style>'+css+'</style><main>'+body+'</main></html>',encoding='utf-8')
+(out/'先读说明.txt').write_text('先打开HTML报告：图片已嵌入，可单独发送。\n统计汇总.json：阈值、分组、跨种子稳定性、来源哈希。\n全部196张逐图明细.json：五模型三种子全部ETIS分数、原图及标注路径。\n本次未训练、未推理，不能仅凭Dice确认空预测或完全漏检。',encoding='utf-8')
+archive=out.parent/(out.name+'.zip')
+with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
+ for file in out.rglob('*'):
+  if file.is_file():z.write(file,file.relative_to(out.parent))
+print(json.dumps({'duplicates':summary['duplicate_groups'],'sensitivity':summary['group_weighted_sensitivity'],'html':str(out/'先打开_ETIS分析报告.html'),'zip':str(archive)},ensure_ascii=False))
+

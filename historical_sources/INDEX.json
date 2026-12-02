@@ -1,0 +1,57 @@
+[
+  {
+    "file": "01_run_diagnosis.py.txt",
+    "original_sha256": "650da76234a946eb8bc3a3f95e895d23e5044637d69d6a17f822f3973bb2d93a",
+    "note": "Historical source, local roots anonymized, not a portable executable. Use workflow.py / predict.py instead."
+  },
+  {
+    "file": "02_build_report.py.txt",
+    "original_sha256": "8667968a5e415ca9da9bea49962d0103f51d187ad62afc4ab8088e7a08973332",
+    "note": "Historical source, local roots anonymized, not a portable executable. Use workflow.py / predict.py instead."
+  },
+  {
+    "file": "03_\u5206\u6790\u811a\u672c.py.txt",
+    "original_sha256": "2bbcf0c40b3ee1e56bf453c821efca0495cf7dd3e3c7c1aba5f4d82b14ab7a24",
+    "note": "Historical source, local roots anonymized, not a portable executable. Use workflow.py / predict.py instead."
+  },
+  {
+    "file": "04_verify_sources.py.txt",
+    "original_sha256": "5f809b3b463b607d7f2c1e03eaa120b3f663bfcead305b353b48223f2d51b940",
+    "note": "Historical source, local roots anonymized, not a portable executable. Use workflow.py / predict.py instead."
+  },
+  {
+    "file": "05_generate_stages.py.txt",
+    "original_sha256": "555988c0f810eeeefb2874461d4738d59c3c2b113325d08dd0771862d9ce89a1",
+    "note": "Historical source, local roots anonymized, not a portable executable. Use workflow.py / predict.py instead."
+  },
+  {
+    "file": "06_select_report_cases.py.txt",
+    "original_sha256": "ddbe3f8bea3546919a023cb57f40f0709c0b7cede452c27b17602e37bc655ef6",
+    "note": "Historical source, local roots anonymized, not a portable executable. Use workflow.py / predict.py instead."
+  },
+  {
+    "file": "07_infer_report_cases.py.txt",
+    "original_sha256": "d124cc2b4d35d918cea4448dfb7682c3529fcddb3e85e60ad252a896e8dc44b2",
+    "note": "Historical source, local roots anonymized, not a portable executable. Use workflow.py / predict.py instead."
+  },
+  {
+    "file": "08_draw_report_figures.py.txt",
+    "original_sha256": "79705111dbcb3897251b86f9420c2f9a5a4151f42cf7e21874737656b4132f4a",
+    "note": "Historical source, local roots anonymized, not a portable executable. Use workflow.py / predict.py instead."
+  },
+  {
+    "file": "09_evaluate_abc_tests60.py.txt",
+    "original_sha256": "e68457710c9539d8f275696ac9288c62f1a464b0a5ef98f3312c01741341e768",
+    "note": "Historical source, local roots anonymized, not a portable executable. Use workflow.py / predict.py instead."
+  },
+  {
+    "file": "10_evaluate_clinicdb_reference.py.txt",
+    "original_sha256": "4c8537bebb766cb83ee42058d8e120e50259d160a0aa9024f5f5c2775946fbb0",
+    "note": "Historical source, local roots anonymized, not a portable executable. Use workflow.py / predict.py instead."
+  },
+  {
+    "file": "11_evaluate_location_tests.py.txt",
+    "original_sha256": "248e344c15b4b60b70e8af0428e5e4f60c09088e0ed5636ff969c0b7e51445ac",
+    "note": "Historical source, local roots anonymized, not a portable executable. Use workflow.py / predict.py instead."
+  }
+]
